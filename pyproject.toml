@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloudsentinel"
+version = "1.0.0"
+description = "AWS cost optimization and security hygiene watchdog"
+requires-python = ">=3.10"
+dependencies = ["boto3>=1.34,<2"]
+
+[project.optional-dependencies]
+demo = ["moto[ec2,iam,s3]>=5.0,<6"]
+test = ["pytest>=8,<9", "moto[ec2,iam,s3]>=5.0,<6"]
+
+[project.scripts]
+cloudsentinel = "cloudsentinel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

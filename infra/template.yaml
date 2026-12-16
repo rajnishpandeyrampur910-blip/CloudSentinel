@@ -1,0 +1,126 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Daily read-only AWS cost and security hygiene scans with audit history and alerts.
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 300
+    MemorySize: 256
+
+Resources:
+  CloudSentinelAuditHistory:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: CloudSentinelAuditHistory
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: account_region
+          AttributeType: S
+        - AttributeName: scanned_at
+          AttributeType: S
+      KeySchema:
+        - AttributeName: account_region
+          KeyType: HASH
+        - AttributeName: scanned_at
+          KeyType: RANGE
+
+  CloudSentinelAlerts:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: CloudSentinel high-severity findings
+
+  CloudSentinelScanner:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: CloudSentinelScanner
+      CodeUri: ../src/
+      Handler: cloudsentinel.lambda_handler.handler
+      Description: Daily read-only AWS cost and security hygiene scan.
+      Events:
+        DailyScan:
+          Type: Schedule
+          Properties:
+            Schedule: rate(1 day)
+            Enabled: true
+      Environment:
+        Variables:
+          AUDIT_TABLE: !Ref CloudSentinelAuditHistory
+          ALERT_TOPIC_ARN: !Ref CloudSentinelAlerts
+          SCAN_REGIONS: us-east-1,ap-south-1,eu-west-1
+      Policies:
+        - Statement:
+            - Sid: ReadEC2Inventory
+              Effect: Allow
+              Action:
+                - ec2:DescribeAddresses
+                - ec2:DescribeInstances
+                - ec2:DescribeNatGateways
+                - ec2:DescribeSecurityGroups
+                - ec2:DescribeSnapshots
+                - ec2:DescribeVolumes
+                - ec2:DescribeVpcs
+                - ec2:GetEbsEncryptionByDefault
+              Resource: '*'
+            - Sid: ReadS3Inventory
+              Effect: Allow
+              Action:
+                - s3:ListAllMyBuckets
+                - s3:GetBucketLocation
+                - s3:GetBucketAcl
+                - s3:GetBucketPublicAccessBlock
+                - s3:GetBucketTagging
+              Resource: '*'
+            - Sid: ReadIAMInventory
+              Effect: Allow
+              Action:
+                - iam:ListUsers
+                - iam:ListMFADevices
+                - iam:GetLoginProfile
+                - iam:ListAccessKeys
+                - iam:ListPolicies
+                - iam:ListGroups
+                - iam:ListRoles
+                - iam:ListUserPolicies
+                - iam:ListGroupPolicies
+                - iam:ListRolePolicies
+                - iam:GetUserPolicy
+                - iam:GetGroupPolicy
+                - iam:GetRolePolicy
+                - iam:ListEntitiesForPolicy
+                - iam:GetPolicy
+                - iam:GetPolicyVersion
+              Resource: '*'
+            - Sid: ReadMetricsAndLoadBalancers
+              Effect: Allow
+              Action:
+                - cloudwatch:GetMetricStatistics
+                - elasticloadbalancing:DescribeLoadBalancers
+                - elasticloadbalancing:DescribeTargetGroups
+                - elasticloadbalancing:DescribeTargetHealth
+                - rds:DescribeDBInstances
+              Resource: '*'
+            - Sid: WriteAuditHistory
+              Effect: Allow
+              Action:
+                - dynamodb:PutItem
+              Resource: !GetAtt CloudSentinelAuditHistory.Arn
+            - Sid: PublishAlerts
+              Effect: Allow
+              Action:
+                - sns:Publish
+              Resource: !Ref CloudSentinelAlerts
+            - Sid: IdentifyAccount
+              Effect: Allow
+              Action:
+                - sts:GetCallerIdentity
+              Resource: '*'
+
+Outputs:
+  ScannerFunction:
+    Description: Scheduled scanner Lambda function
+    Value: !Ref CloudSentinelScanner
+  AuditTable:
+    Value: !Ref CloudSentinelAuditHistory
+  AlertTopic:
+    Value: !Ref CloudSentinelAlerts

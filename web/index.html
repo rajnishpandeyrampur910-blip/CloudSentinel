@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f36">
+  <meta name="description" content="CloudSentinel FinOps and cloud security hygiene dashboard">
+  <title>CloudSentinel · Cloud posture</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top" aria-label="CloudSentinel home"><span class="brand-mark">CS</span><span>Cloud<span class="brand-light">Sentinel</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#overview"><span aria-hidden="true">◈</span> Overview</a>
+      <a class="nav-item" href="#findings"><span aria-hidden="true">⌁</span> Findings <span id="nav-count" class="nav-count">0</span></a>
+      <div class="sidebar-bottom"><div class="status-dot"></div><div><strong>Read-only scan</strong><small>Recommendations only</small></div></div>
+    </aside>
+
+    <main id="top" class="main-content">
+      <header class="topbar"><div><div class="eyebrow">FINOPS &amp; CLOUD SECURITY</div><h1>Cloud posture</h1></div>
+        <div class="top-actions"><button id="csv-export" class="secondary-button" type="button">Export CSV</button><button id="print-report" class="secondary-button" type="button">Print</button>
+        <label class="upload-button" for="report-upload"><span aria-hidden="true">↑</span> Upload report</label></div>
+        <input id="report-upload" type="file" accept="application/json,.json" hidden>
+      </header>
+      <section id="overview" class="scope-row"><div><span class="scope-icon">☁</span><span><strong id="account-region">Demo account · us-east-1</strong><small id="scan-date">Sample scan</small></span></div><span class="live-pill"><i></i> SCAN COMPLETE</span></section>
+      <section class="governance-strip"><span><b>TAG HYGIENE</b><strong id="untagged-spend">—</strong><small>estimated untagged spend</small></span><span><b>30-DAY RUN RATE</b><strong id="forecast-spend">$0.00</strong><small>priced-resource forecast</small></span><span><b>TAG COVERAGE</b><strong id="tag-resources">0 / 0</strong><small>resources missing required tags</small></span></section>
+
+      <section class="metric-grid" aria-label="Scan summary">
+        <article class="metric-card score-card"><div class="card-top"><span>Cloud Health Score</span><span class="metric-icon purple">◈</span></div><div class="score-line"><strong id="health-score">—</strong><span>/ 100</span></div><div class="meter"><span id="score-meter"></span></div><small id="score-caption">Based on cost and security findings</small></article>
+        <article class="metric-card"><div class="card-top"><span>Estimated monthly savings</span><span class="metric-icon green">$</span></div><div id="savings-total" class="metric-value">$0.00</div><small>Potential savings from identified waste</small><div id="savings-note" class="metric-note">Across all cost findings</div></article>
+        <article class="metric-card"><div class="card-top"><span>Open findings</span><span class="metric-icon amber">⌁</span></div><div id="finding-total" class="metric-value">0</div><small>Cost, security, and governance findings</small><div class="severity-tally"><span id="high-count">0 high</span><span id="medium-count">0 medium</span><span id="low-count">0 low</span></div></article>
+      </section>
+
+      <section class="section-heading"><div><div class="eyebrow">AT A GLANCE</div><h2>Cost vs. security</h2></div><span class="muted">Independent category scores</span></section>
+      <section class="breakdown-grid">
+        <article class="breakdown-card"><div class="break-title"><span class="break-icon cost-icon">$</span><div><strong>Cost optimization</strong><small>Waste and savings opportunities</small></div><b id="cost-score">—</b></div><div class="meter cost-meter"><span id="cost-meter"></span></div><div class="break-foot"><span><i class="dot dot-green"></i><span id="cost-findings">0 cost findings</span></span><strong id="cost-savings">$0.00/mo</strong></div></article>
+        <article class="breakdown-card"><div class="break-title"><span class="break-icon sec-icon">◇</span><div><strong>Security hygiene</strong><small>Exposure and identity controls</small></div><b id="security-score">—</b></div><div class="meter security-meter"><span id="security-meter"></span></div><div class="break-foot"><span><i class="dot dot-violet"></i><span id="security-findings">0 security findings</span></span><strong>Review required</strong></div></article>
+      </section>
+
+      <section class="simulator-section"><div class="section-heading"><div><div class="eyebrow">SAVINGS PLANNER</div><h2>What-if savings simulator</h2></div><span class="muted">Select cost actions to model their impact</span></div>
+        <div class="simulator-card"><div class="simulator-results"><div><small>PROJECTED MONTHLY</small><strong id="projected-monthly">$0.00</strong></div><div><small>PROJECTED ANNUAL</small><strong id="projected-annual">$0.00</strong></div><div><small>PROJECTED HEALTH</small><strong><span id="projected-score">—</span><em>/100</em></strong></div></div>
+          <div class="simulator-help">Check the fixes you expect to complete. Estimates update live from this report.</div><div id="simulator-items" class="simulator-items"></div></div>
+      </section>
+
+      <section id="findings" class="findings-section"><div class="section-heading"><div><div class="eyebrow">REMEDIATION QUEUE</div><h2>Findings <span id="findings-heading-count" class="heading-count">0</span></h2></div>
+        <label class="filter-label" for="severity-filter">Severity <select id="severity-filter"><option value="ALL">All severities</option><option value="HIGH">High</option><option value="MEDIUM">Medium</option><option value="LOW">Low</option></select></label></div>
+        <div id="findings-list" class="findings-list" aria-live="polite"></div><div id="empty-state" class="empty-state" hidden><span>✓</span><h3>All clear for this filter</h3><p>No matching findings in the current report.</p></div>
+      </section>
+      <footer>CloudSentinel · Estimates are directional and use configured unit rates. Verify resources before applying a fix.</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

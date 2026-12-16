@@ -1,0 +1,19 @@
+{
+  "blocks": [
+    {
+      "text": {
+        "text": "CloudSentinel: 36 high-severity finding(s); health score 0/100. Estimated monthly savings: $288.96.",
+        "type": "mrkdwn"
+      },
+      "type": "section"
+    },
+    {
+      "text": {
+        "text": "\u2022 *Security group exposes sensitive port 22 to the internet* \u2014 `sg-4be49a05225ae9415:22` (us-east-1)\n\u2022 *Security group exposes sensitive port 3306 to the internet* \u2014 `sg-4be49a05225ae9415:3306` (us-east-1)\n\u2022 *EBS volume is not encrypted at rest* \u2014 `vol-eb99cfbfcf4e046a1` (us-east-1)\n\u2022 *EBS volume is not encrypted at rest* \u2014 `vol-ebb86867f50f25c1b` (us-east-1)\n\u2022 *EBS volume is not encrypted at rest* \u2014 `vol-b2f59bf8e4a1d9bdc` (us-east-1)\n\u2022 *EBS volume is not encrypted at rest* \u2014 `vol-8f4a2adbd51e219c6` (us-east-1)\n\u2022 *EBS volume is not encrypted at rest* \u2014 `vol-848f36d92e29e295d` (us-east-1)\n\u2022 *EBS volume is not encrypted at rest* \u2014 `vol-09d6bc8a69ee70483` (us-east-1)\n\u2022 *EBS encryption by default is disabled in this region* \u2014 `account:us-east-1` (us-east-1)\n\u2022 *RDS DB storage is not encrypted at rest* \u2014 `cs-demo-useast1` (us-east-1)\n\u2022 *Security group exposes sensitive port 22 to the internet* \u2014 `sg-15939422e28cc7415:22` (ap-south-1)\n\u2022 *Security group exposes sensitive port 3306 to the internet* \u2014 `sg-15939422e28cc7415:3306` (ap-south-1)\n\u2022 *EBS volume is not encrypted at rest* \u2014 `vol-5ef727bf64a8b1258` (ap-south-1)\n\u2022 *EBS volume is not encrypted at rest* \u2014 `vol-4b816416c8d2f9872` (ap-south-1)\n\u2022 *EBS volume is not encrypted at rest* \u2014 `vol-4b0e42a9b08343859` (ap-south-1)\n\u2022 *EBS volume is not encrypted at rest* \u2014 `vol-f419188cd7a1535b1` (ap-south-1)\n\u2022 *EBS volume is not encrypted at rest* \u2014 `vol-14104c130d1ec4dc1` (ap-south-1)\n\u2022 *EBS volume is not encrypted at rest* \u2014 `vol-c0c79978b9fcfeef7` (ap-south-1)\n\u2022 *EBS encryption by default is disabled in this region* \u2014 `account:ap-south-1` (ap-south-1)\n\u2022 *RDS DB storage is not encrypted at rest* \u2014 `cs-demo-apsouth1` (ap-south-1)\n\u2022 *Security group exposes sensitive port 22 to the internet* \u2014 `sg-32fbe20161fb5fb93:22` (eu-west-1)\n\u2022 *Security group exposes sensitive port 3306 to the internet* \u2014 `sg-32fbe20161fb5fb93:3306` (eu-west-1)\n\u2022 *EBS volume is not encrypted at rest* \u2014 `vol-7ce4e7a9d022d7e23` (eu-west-1)\n\u2022 *EBS volume is not encrypted at rest* \u2014 `vol-5113854f7757c620c` (eu-west-1)\n\u2022 *EBS volume is not encrypted at rest* \u2014 `vol-56cbb7200c3c8e66f` (eu-west-1)\n\u2022 *EBS volume is not encrypted at rest* \u2014 `vol-d1a7cf1b14a3f69b1` (eu-west-1)\n\u2022 *EBS volume is not encrypted at rest* \u2014 `vol-d5865f5f5a6cacdac` (eu-west-1)\n\u2022 *EBS volume is not encrypted at rest* \u2014 `vol-0fe4ed01373774718` (eu-west-1)\n\u2022 *EBS encryption by default is disabled in this region* \u2014 `account:eu-west-1` (eu-west-1)\n\u2022 *RDS DB storage is not encrypted at rest* \u2014 `cs-demo-euwest1` (eu-west-1)",
+        "type": "mrkdwn"
+      },
+      "type": "section"
+    }
+  ],
+  "text": "CloudSentinel: 36 high-severity finding(s); health score 0/100. Estimated monthly savings: $288.96."
+}

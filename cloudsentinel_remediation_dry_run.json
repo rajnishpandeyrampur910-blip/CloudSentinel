@@ -1,0 +1,175 @@
+{
+  "executed": false,
+  "mode": "dry-run",
+  "note": "No AWS mutation was performed. Placeholder tag values require owner-approved values before execution.",
+  "planned_actions": [
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources i-f2fa85f1c42aedd4f --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:us-east-1:i-f2fa85f1c42aedd4f",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources i-6a54d1fcb9fd97f52 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:us-east-1:i-6a54d1fcb9fd97f52",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources vol-eb99cfbfcf4e046a1 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:us-east-1:vol-eb99cfbfcf4e046a1",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources vol-ebb86867f50f25c1b --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:us-east-1:vol-ebb86867f50f25c1b",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources vol-b2f59bf8e4a1d9bdc --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:us-east-1:vol-b2f59bf8e4a1d9bdc",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources vol-8f4a2adbd51e219c6 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:us-east-1:vol-8f4a2adbd51e219c6",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources vol-848f36d92e29e295d --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:us-east-1:vol-848f36d92e29e295d",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources vol-09d6bc8a69ee70483 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:us-east-1:vol-09d6bc8a69ee70483",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources i-a4836dcb72a66449e --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:ap-south-1:i-a4836dcb72a66449e",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources i-c40e4371b04a5fa8c --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:ap-south-1:i-c40e4371b04a5fa8c",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources vol-5ef727bf64a8b1258 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:ap-south-1:vol-5ef727bf64a8b1258",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources vol-4b816416c8d2f9872 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:ap-south-1:vol-4b816416c8d2f9872",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources vol-4b0e42a9b08343859 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:ap-south-1:vol-4b0e42a9b08343859",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources vol-f419188cd7a1535b1 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:ap-south-1:vol-f419188cd7a1535b1",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources vol-14104c130d1ec4dc1 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:ap-south-1:vol-14104c130d1ec4dc1",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources vol-c0c79978b9fcfeef7 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:ap-south-1:vol-c0c79978b9fcfeef7",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources i-dbc5423e8a890b723 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:eu-west-1:i-dbc5423e8a890b723",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources i-cb7d66859cbbfef63 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:eu-west-1:i-cb7d66859cbbfef63",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources vol-7ce4e7a9d022d7e23 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:eu-west-1:vol-7ce4e7a9d022d7e23",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources vol-5113854f7757c620c --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:eu-west-1:vol-5113854f7757c620c",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources vol-56cbb7200c3c8e66f --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:eu-west-1:vol-56cbb7200c3c8e66f",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources vol-d1a7cf1b14a3f69b1 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:eu-west-1:vol-d1a7cf1b14a3f69b1",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources vol-d5865f5f5a6cacdac --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:eu-west-1:vol-d5865f5f5a6cacdac",
+      "safe": true
+    },
+    {
+      "action": "additive_ec2_tags",
+      "command": "aws ec2 create-tags --resources vol-0fe4ed01373774718 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1",
+      "executed": false,
+      "finding_id": "missing_required_tags:eu-west-1:vol-0fe4ed01373774718",
+      "safe": true
+    }
+  ]
+}
