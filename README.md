@@ -128,3 +128,33 @@ infra/template.yaml  AWS SAM scheduled scanner, audit table, and alert topic
 web/                 static dashboard and sample report
 tests/               pytest and moto checks
 ```
+
+## Features
+- Multi-region AWS read-only scanning across S3, EC2/EBS, RDS, NAT Gateways, ALB, and IAM
+- Automated FinOps waste detection (unattached EBS volumes, idle NAT gateways, unused Elastic IPs) with monthly and annual savings estimates
+- CIS security posture checks and tag hygiene tracking
+- Operator-reviewed Terraform remediation patch generation
+- Interactive static web dashboard deployed via GitHub Actions
+
+## Setup & Installation
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/rajnishpandeyrampur910-blip/CloudSentinel.git
+   cd CloudSentinel
+
+ ```
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+## Usage
+Run the local demo scan using mock fixtures (no AWS credentials required):
+```bash
+python -m cloudsentinel --demo
+```
+
+Run a live read-only scan against your AWS account:
+```bash
+python -m cloudsentinel --live
+```
+
