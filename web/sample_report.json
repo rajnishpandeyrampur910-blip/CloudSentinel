@@ -23,20 +23,20 @@
       "check": "unattached_ebs",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 delete-volume --volume-id vol-2d2ccdc5266451e70 --region us-east-1"
+        "aws ec2 delete-volume --volume-id vol-26e807368c11c63bf --region us-east-1"
       ],
       "estimated_monthly_savings": 8.0,
       "estimated_monthly_spend": 8.0,
       "evidence": "100 GiB volume in available state.",
-      "id": "unattached_ebs:us-east-1:vol-2d2ccdc5266451e70",
+      "id": "unattached_ebs:us-east-1:vol-26e807368c11c63bf",
       "missing_tags": [],
       "region": "us-east-1",
       "remediation": "Snapshot if needed, then delete the unused volume.",
-      "resource": "vol-2d2ccdc5266451e70",
+      "resource": "vol-26e807368c11c63bf",
       "resource_type": null,
       "severity": "MEDIUM",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unattached_ebs on vol-2d2ccdc5266451e70\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address with the current Terraform resource address.\nremoved {\n  from = aws_ebs_volume.unused\n  lifecycle { destroy = true }\n}",
+      "terraform_patch": "# Finding: unattached_ebs on vol-26e807368c11c63bf\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address with the current Terraform resource address.\nremoved {\n  from = aws_ebs_volume.unused\n  lifecycle { destroy = true }\n}",
       "title": "Unattached EBS volume"
     },
     {
@@ -44,20 +44,20 @@
       "check": "unattached_ebs",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 delete-volume --volume-id vol-36c44e01c9521917d --region us-east-1"
+        "aws ec2 delete-volume --volume-id vol-4b804f2f2942c56d4 --region us-east-1"
       ],
       "estimated_monthly_savings": 1.6,
       "estimated_monthly_spend": 1.6,
       "evidence": "20 GiB volume in available state.",
-      "id": "unattached_ebs:us-east-1:vol-36c44e01c9521917d",
+      "id": "unattached_ebs:us-east-1:vol-4b804f2f2942c56d4",
       "missing_tags": [],
       "region": "us-east-1",
       "remediation": "Snapshot if needed, then delete the unused volume.",
-      "resource": "vol-36c44e01c9521917d",
+      "resource": "vol-4b804f2f2942c56d4",
       "resource_type": null,
       "severity": "MEDIUM",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unattached_ebs on vol-36c44e01c9521917d\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address with the current Terraform resource address.\nremoved {\n  from = aws_ebs_volume.unused\n  lifecycle { destroy = true }\n}",
+      "terraform_patch": "# Finding: unattached_ebs on vol-4b804f2f2942c56d4\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address with the current Terraform resource address.\nremoved {\n  from = aws_ebs_volume.unused\n  lifecycle { destroy = true }\n}",
       "title": "Unattached EBS volume"
     },
     {
@@ -65,20 +65,20 @@
       "check": "stopped_instance",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 terminate-instances --instance-ids i-d983afea4a81d47a7 --region us-east-1"
+        "aws ec2 terminate-instances --instance-ids i-b1663489b6dfdfd19 --region us-east-1"
       ],
       "estimated_monthly_savings": 1.28,
       "estimated_monthly_spend": 1.28,
       "evidence": "Instance is stopped; 16 GiB of mapped EBS storage remains billable.",
-      "id": "stopped_instance:us-east-1:i-d983afea4a81d47a7",
+      "id": "stopped_instance:us-east-1:i-b1663489b6dfdfd19",
       "missing_tags": [],
       "region": "us-east-1",
       "remediation": "Terminate only if no longer needed; review retained volumes separately.",
-      "resource": "i-d983afea4a81d47a7",
+      "resource": "i-b1663489b6dfdfd19",
       "resource_type": null,
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: stopped_instance on i-d983afea4a81d47a7\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the existing aws_instance setting in its source module; apply can stop/restart it.\nresource \"aws_instance\" \"cloudsentinel_rightsize\" {\n  # Preserve the existing AMI, networking, IAM profile, and storage settings.\n  instance_type = \"<SUGGESTED_INSTANCE_TYPE>\"\n}",
+      "terraform_patch": "# Finding: stopped_instance on i-b1663489b6dfdfd19\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the existing aws_instance setting in its source module; apply can stop/restart it.\nresource \"aws_instance\" \"cloudsentinel_rightsize\" {\n  # Preserve the existing AMI, networking, IAM profile, and storage settings.\n  instance_type = \"<SUGGESTED_INSTANCE_TYPE>\"\n}",
       "title": "Stopped EC2 instance retains storage"
     },
     {
@@ -86,20 +86,20 @@
       "check": "unassociated_eip",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 release-address --allocation-id eipalloc-1f32dc54426fe28b1 --region us-east-1"
+        "aws ec2 release-address --allocation-id eipalloc-8cc92331bd4e5950c --region us-east-1"
       ],
       "estimated_monthly_savings": 3.65,
       "estimated_monthly_spend": 3.65,
       "evidence": "Elastic IP has no instance/network interface association.",
-      "id": "unassociated_eip:us-east-1:eipalloc-1f32dc54426fe28b1",
+      "id": "unassociated_eip:us-east-1:eipalloc-8cc92331bd4e5950c",
       "missing_tags": [],
       "region": "us-east-1",
       "remediation": "Release the address if it is no longer required.",
-      "resource": "eipalloc-1f32dc54426fe28b1",
+      "resource": "eipalloc-8cc92331bd4e5950c",
       "resource_type": null,
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unassociated_eip on eipalloc-1f32dc54426fe28b1\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address with the current Terraform resource address after confirming unused.\nremoved {\n  from = aws_eip.unassociated\n  lifecycle { destroy = true }\n}",
+      "terraform_patch": "# Finding: unassociated_eip on eipalloc-8cc92331bd4e5950c\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address with the current Terraform resource address after confirming unused.\nremoved {\n  from = aws_eip.unassociated\n  lifecycle { destroy = true }\n}",
       "title": "Unassociated Elastic IP address"
     },
     {
@@ -109,20 +109,20 @@
         "CIS AWS Foundations Benchmark v3.0.0 5.2"
       ],
       "cli_commands": [
-        "aws ec2 revoke-security-group-ingress --group-id sg-f23ee34ffc7b22dbe --protocol tcp --port 22 --cidr 0.0.0.0/0 --region us-east-1"
+        "aws ec2 revoke-security-group-ingress --group-id sg-ee3c02928e33b7bdb --protocol tcp --port 22 --cidr 0.0.0.0/0 --region us-east-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "demo-open-useast1 allows 0.0.0.0/0 on TCP port 22.",
-      "id": "open_security_group:us-east-1:sg-f23ee34ffc7b22dbe:22",
+      "id": "open_security_group:us-east-1:sg-ee3c02928e33b7bdb:22",
       "missing_tags": [],
       "region": "us-east-1",
       "remediation": "Restrict the inbound rule to trusted source CIDRs or remove it.",
-      "resource": "sg-f23ee34ffc7b22dbe:22",
+      "resource": "sg-ee3c02928e33b7bdb:22",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: open_security_group on sg-f23ee34ffc7b22dbe:22\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_vpc_security_group_ingress_rule\" \"cloudsentinel_restricted\" {\n  security_group_id = \"sg-f23ee34ffc7b22dbe\"\n  ip_protocol       = \"tcp\"\n  from_port         = 22\n  to_port           = 22\n  cidr_ipv4         = \"<TRUSTED_CIDR>\"\n}",
+      "terraform_patch": "# Finding: open_security_group on sg-ee3c02928e33b7bdb:22\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_vpc_security_group_ingress_rule\" \"cloudsentinel_restricted\" {\n  security_group_id = \"sg-ee3c02928e33b7bdb\"\n  ip_protocol       = \"tcp\"\n  from_port         = 22\n  to_port           = 22\n  cidr_ipv4         = \"<TRUSTED_CIDR>\"\n}",
       "title": "Security group exposes sensitive port 22 to the internet"
     },
     {
@@ -132,20 +132,20 @@
         "CloudSentinel custom baseline (no direct CIS Foundations control)"
       ],
       "cli_commands": [
-        "aws ec2 revoke-security-group-ingress --group-id sg-f23ee34ffc7b22dbe --protocol tcp --port 3306 --cidr 0.0.0.0/0 --region us-east-1"
+        "aws ec2 revoke-security-group-ingress --group-id sg-ee3c02928e33b7bdb --protocol tcp --port 3306 --cidr 0.0.0.0/0 --region us-east-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "demo-open-useast1 allows 0.0.0.0/0 on TCP port 3306.",
-      "id": "open_security_group:us-east-1:sg-f23ee34ffc7b22dbe:3306",
+      "id": "open_security_group:us-east-1:sg-ee3c02928e33b7bdb:3306",
       "missing_tags": [],
       "region": "us-east-1",
       "remediation": "Restrict the inbound rule to trusted source CIDRs or remove it.",
-      "resource": "sg-f23ee34ffc7b22dbe:3306",
+      "resource": "sg-ee3c02928e33b7bdb:3306",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: open_security_group on sg-f23ee34ffc7b22dbe:3306\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_vpc_security_group_ingress_rule\" \"cloudsentinel_restricted\" {\n  security_group_id = \"sg-f23ee34ffc7b22dbe\"\n  ip_protocol       = \"tcp\"\n  from_port         = 3306\n  to_port           = 3306\n  cidr_ipv4         = \"<TRUSTED_CIDR>\"\n}",
+      "terraform_patch": "# Finding: open_security_group on sg-ee3c02928e33b7bdb:3306\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_vpc_security_group_ingress_rule\" \"cloudsentinel_restricted\" {\n  security_group_id = \"sg-ee3c02928e33b7bdb\"\n  ip_protocol       = \"tcp\"\n  from_port         = 3306\n  to_port           = 3306\n  cidr_ipv4         = \"<TRUSTED_CIDR>\"\n}",
       "title": "Security group exposes sensitive port 3306 to the internet"
     },
     {
@@ -153,20 +153,20 @@
       "check": "old_ebs_snapshot",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 delete-snapshot --snapshot-id snap-3559ae048f70a6a62 --region us-east-1"
+        "aws ec2 delete-snapshot --snapshot-id snap-7841bc67844914fc2 --region us-east-1"
       ],
       "estimated_monthly_savings": 1.0,
       "estimated_monthly_spend": 1.0,
       "evidence": "Snapshot age exceeds 90 days; source volume size is 20 GiB.",
-      "id": "old_ebs_snapshot:us-east-1:snap-3559ae048f70a6a62",
+      "id": "old_ebs_snapshot:us-east-1:snap-7841bc67844914fc2",
       "missing_tags": [],
       "region": "us-east-1",
       "remediation": "Confirm retention requirements, then delete the obsolete snapshot.",
-      "resource": "snap-3559ae048f70a6a62",
+      "resource": "snap-7841bc67844914fc2",
       "resource_type": null,
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: old_ebs_snapshot on snap-3559ae048f70a6a62\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address and apply only after retention approval.\nremoved {\n  from = aws_ebs_snapshot.expired\n  lifecycle { destroy = true }\n}",
+      "terraform_patch": "# Finding: old_ebs_snapshot on snap-7841bc67844914fc2\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address and apply only after retention approval.\nremoved {\n  from = aws_ebs_snapshot.expired\n  lifecycle { destroy = true }\n}",
       "title": "EBS snapshot is older than 90 days"
     },
     {
@@ -176,21 +176,21 @@
         "CloudSentinel custom baseline (existing-volume encryption migration)"
       ],
       "cli_commands": [
-        "aws ec2 create-snapshot --volume-id vol-2d2ccdc5266451e70 --description 'pre-encryption migration' --region us-east-1",
+        "aws ec2 create-snapshot --volume-id vol-26e807368c11c63bf --description 'pre-encryption migration' --region us-east-1",
         "aws ec2 copy-snapshot --source-region us-east-1 --source-snapshot-id SNAPSHOT_ID --encrypted --region us-east-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Volume is 100 GiB and Encrypted=false.",
-      "id": "unencrypted_ebs:us-east-1:vol-2d2ccdc5266451e70",
+      "id": "unencrypted_ebs:us-east-1:vol-26e807368c11c63bf",
       "missing_tags": [],
       "region": "us-east-1",
       "remediation": "Migrate through an encrypted snapshot/volume; EBS encryption cannot be enabled in place.",
-      "resource": "vol-2d2ccdc5266451e70",
+      "resource": "vol-26e807368c11c63bf",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unencrypted_ebs on vol-2d2ccdc5266451e70\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
+      "terraform_patch": "# Finding: unencrypted_ebs on vol-26e807368c11c63bf\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
       "title": "EBS volume is not encrypted at rest"
     },
     {
@@ -200,21 +200,21 @@
         "CloudSentinel custom baseline (existing-volume encryption migration)"
       ],
       "cli_commands": [
-        "aws ec2 create-snapshot --volume-id vol-e77aadf0962edd481 --description 'pre-encryption migration' --region us-east-1",
+        "aws ec2 create-snapshot --volume-id vol-46e576989d8b2ebd1 --description 'pre-encryption migration' --region us-east-1",
         "aws ec2 copy-snapshot --source-region us-east-1 --source-snapshot-id SNAPSHOT_ID --encrypted --region us-east-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Volume is 8 GiB and Encrypted=false.",
-      "id": "unencrypted_ebs:us-east-1:vol-e77aadf0962edd481",
+      "id": "unencrypted_ebs:us-east-1:vol-46e576989d8b2ebd1",
       "missing_tags": [],
       "region": "us-east-1",
       "remediation": "Migrate through an encrypted snapshot/volume; EBS encryption cannot be enabled in place.",
-      "resource": "vol-e77aadf0962edd481",
+      "resource": "vol-46e576989d8b2ebd1",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unencrypted_ebs on vol-e77aadf0962edd481\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
+      "terraform_patch": "# Finding: unencrypted_ebs on vol-46e576989d8b2ebd1\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
       "title": "EBS volume is not encrypted at rest"
     },
     {
@@ -224,21 +224,21 @@
         "CloudSentinel custom baseline (existing-volume encryption migration)"
       ],
       "cli_commands": [
-        "aws ec2 create-snapshot --volume-id vol-2bd9878a305e9c749 --description 'pre-encryption migration' --region us-east-1",
+        "aws ec2 create-snapshot --volume-id vol-a54d83c592dc836ac --description 'pre-encryption migration' --region us-east-1",
         "aws ec2 copy-snapshot --source-region us-east-1 --source-snapshot-id SNAPSHOT_ID --encrypted --region us-east-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Volume is 8 GiB and Encrypted=false.",
-      "id": "unencrypted_ebs:us-east-1:vol-2bd9878a305e9c749",
+      "id": "unencrypted_ebs:us-east-1:vol-a54d83c592dc836ac",
       "missing_tags": [],
       "region": "us-east-1",
       "remediation": "Migrate through an encrypted snapshot/volume; EBS encryption cannot be enabled in place.",
-      "resource": "vol-2bd9878a305e9c749",
+      "resource": "vol-a54d83c592dc836ac",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unencrypted_ebs on vol-2bd9878a305e9c749\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
+      "terraform_patch": "# Finding: unencrypted_ebs on vol-a54d83c592dc836ac\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
       "title": "EBS volume is not encrypted at rest"
     },
     {
@@ -248,21 +248,21 @@
         "CloudSentinel custom baseline (existing-volume encryption migration)"
       ],
       "cli_commands": [
-        "aws ec2 create-snapshot --volume-id vol-4488f6506e5cc151c --description 'pre-encryption migration' --region us-east-1",
+        "aws ec2 create-snapshot --volume-id vol-4d317fb2979b8cbbc --description 'pre-encryption migration' --region us-east-1",
         "aws ec2 copy-snapshot --source-region us-east-1 --source-snapshot-id SNAPSHOT_ID --encrypted --region us-east-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Volume is 8 GiB and Encrypted=false.",
-      "id": "unencrypted_ebs:us-east-1:vol-4488f6506e5cc151c",
+      "id": "unencrypted_ebs:us-east-1:vol-4d317fb2979b8cbbc",
       "missing_tags": [],
       "region": "us-east-1",
       "remediation": "Migrate through an encrypted snapshot/volume; EBS encryption cannot be enabled in place.",
-      "resource": "vol-4488f6506e5cc151c",
+      "resource": "vol-4d317fb2979b8cbbc",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unencrypted_ebs on vol-4488f6506e5cc151c\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
+      "terraform_patch": "# Finding: unencrypted_ebs on vol-4d317fb2979b8cbbc\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
       "title": "EBS volume is not encrypted at rest"
     },
     {
@@ -272,21 +272,21 @@
         "CloudSentinel custom baseline (existing-volume encryption migration)"
       ],
       "cli_commands": [
-        "aws ec2 create-snapshot --volume-id vol-f41f3908a39ea5d98 --description 'pre-encryption migration' --region us-east-1",
+        "aws ec2 create-snapshot --volume-id vol-819a12d658f091d73 --description 'pre-encryption migration' --region us-east-1",
         "aws ec2 copy-snapshot --source-region us-east-1 --source-snapshot-id SNAPSHOT_ID --encrypted --region us-east-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Volume is 8 GiB and Encrypted=false.",
-      "id": "unencrypted_ebs:us-east-1:vol-f41f3908a39ea5d98",
+      "id": "unencrypted_ebs:us-east-1:vol-819a12d658f091d73",
       "missing_tags": [],
       "region": "us-east-1",
       "remediation": "Migrate through an encrypted snapshot/volume; EBS encryption cannot be enabled in place.",
-      "resource": "vol-f41f3908a39ea5d98",
+      "resource": "vol-819a12d658f091d73",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unencrypted_ebs on vol-f41f3908a39ea5d98\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
+      "terraform_patch": "# Finding: unencrypted_ebs on vol-819a12d658f091d73\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
       "title": "EBS volume is not encrypted at rest"
     },
     {
@@ -296,21 +296,21 @@
         "CloudSentinel custom baseline (existing-volume encryption migration)"
       ],
       "cli_commands": [
-        "aws ec2 create-snapshot --volume-id vol-36c44e01c9521917d --description 'pre-encryption migration' --region us-east-1",
+        "aws ec2 create-snapshot --volume-id vol-4b804f2f2942c56d4 --description 'pre-encryption migration' --region us-east-1",
         "aws ec2 copy-snapshot --source-region us-east-1 --source-snapshot-id SNAPSHOT_ID --encrypted --region us-east-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Volume is 20 GiB and Encrypted=false.",
-      "id": "unencrypted_ebs:us-east-1:vol-36c44e01c9521917d",
+      "id": "unencrypted_ebs:us-east-1:vol-4b804f2f2942c56d4",
       "missing_tags": [],
       "region": "us-east-1",
       "remediation": "Migrate through an encrypted snapshot/volume; EBS encryption cannot be enabled in place.",
-      "resource": "vol-36c44e01c9521917d",
+      "resource": "vol-4b804f2f2942c56d4",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unencrypted_ebs on vol-36c44e01c9521917d\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
+      "terraform_patch": "# Finding: unencrypted_ebs on vol-4b804f2f2942c56d4\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
       "title": "EBS volume is not encrypted at rest"
     },
     {
@@ -365,22 +365,22 @@
       "check": "underutilized_ec2",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 stop-instances --instance-ids i-eb815a8d5d7aa9666 --region us-east-1",
-        "aws ec2 modify-instance-attribute --instance-id i-eb815a8d5d7aa9666 --instance-type Value=t3.medium --region us-east-1",
-        "aws ec2 start-instances --instance-ids i-eb815a8d5d7aa9666 --region us-east-1"
+        "aws ec2 stop-instances --instance-ids i-dedb9b5afdbfb9b6e --region us-east-1",
+        "aws ec2 modify-instance-attribute --instance-id i-dedb9b5afdbfb9b6e --instance-type Value=t3.medium --region us-east-1",
+        "aws ec2 start-instances --instance-ids i-dedb9b5afdbfb9b6e --region us-east-1"
       ],
       "estimated_monthly_savings": 30.37,
       "estimated_monthly_spend": 60.74,
       "evidence": "14-day average CPU was 3.0% for t3.large; suggested next size is t3.medium.",
-      "id": "underutilized_ec2:us-east-1:i-eb815a8d5d7aa9666",
+      "id": "underutilized_ec2:us-east-1:i-dedb9b5afdbfb9b6e",
       "missing_tags": [],
       "region": "us-east-1",
       "remediation": "Validate memory, network, and application latency before downsizing; then observe after change.",
-      "resource": "i-eb815a8d5d7aa9666",
+      "resource": "i-dedb9b5afdbfb9b6e",
       "resource_type": null,
       "severity": "MEDIUM",
       "supporting_files": [],
-      "terraform_patch": "# Finding: underutilized_ec2 on i-eb815a8d5d7aa9666\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the existing aws_instance setting in its source module; apply can stop/restart it.\nresource \"aws_instance\" \"cloudsentinel_rightsize\" {\n  # Preserve the existing AMI, networking, IAM profile, and storage settings.\n  instance_type = \"t3.medium\"\n}",
+      "terraform_patch": "# Finding: underutilized_ec2 on i-dedb9b5afdbfb9b6e\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the existing aws_instance setting in its source module; apply can stop/restart it.\nresource \"aws_instance\" \"cloudsentinel_rightsize\" {\n  # Preserve the existing AMI, networking, IAM profile, and storage settings.\n  instance_type = \"t3.medium\"\n}",
       "title": "EC2 instance is underutilized"
     },
     {
@@ -388,20 +388,20 @@
       "check": "idle_nat_gateway",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 delete-nat-gateway --nat-gateway-id nat-95078950b2cf2d68c --region us-east-1"
+        "aws ec2 delete-nat-gateway --nat-gateway-id nat-d3518ba3f6da5c946 --region us-east-1"
       ],
       "estimated_monthly_savings": 32.4,
       "estimated_monthly_spend": 32.4,
       "evidence": "Mean hourly BytesOutToDestination was 0 bytes (idle threshold: 1 MB/hour).",
-      "id": "idle_nat_gateway:us-east-1:nat-95078950b2cf2d68c",
+      "id": "idle_nat_gateway:us-east-1:nat-d3518ba3f6da5c946",
       "missing_tags": [],
       "region": "us-east-1",
       "remediation": "Confirm no private subnet route depends on this gateway; remove its routes and gateway if unused.",
-      "resource": "nat-95078950b2cf2d68c",
+      "resource": "nat-d3518ba3f6da5c946",
       "resource_type": null,
       "severity": "MEDIUM",
       "supporting_files": [],
-      "terraform_patch": "# Finding: idle_nat_gateway on nat-95078950b2cf2d68c\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address after checking dependent private-subnet routes.\nremoved {\n  from = aws_nat_gateway.unused\n  lifecycle { destroy = true }\n}",
+      "terraform_patch": "# Finding: idle_nat_gateway on nat-d3518ba3f6da5c946\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address after checking dependent private-subnet routes.\nremoved {\n  from = aws_nat_gateway.unused\n  lifecycle { destroy = true }\n}",
       "title": "NAT Gateway has negligible 14-day outbound traffic"
     },
     {
@@ -409,20 +409,20 @@
       "check": "targetless_alb",
       "cis_controls": [],
       "cli_commands": [
-        "aws elbv2 delete-load-balancer --load-balancer-arn arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/cs-demo-useast1/61e02dd134df6f82 --region us-east-1"
+        "aws elbv2 delete-load-balancer --load-balancer-arn arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/cs-demo-useast1/9f297f4fc26277ab --region us-east-1"
       ],
       "estimated_monthly_savings": 16.2,
       "estimated_monthly_spend": 16.2,
       "evidence": "ALB cs-demo-useast1 has no target groups with registered targets; estimated baseline charge is $16.20/month.",
-      "id": "targetless_alb:us-east-1:arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/cs-demo-useast1/61e02dd134df6f82",
+      "id": "targetless_alb:us-east-1:arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/cs-demo-useast1/9f297f4fc26277ab",
       "missing_tags": [],
       "region": "us-east-1",
       "remediation": "Attach an intended target group or delete the unused load balancer after checking DNS and listeners.",
-      "resource": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/cs-demo-useast1/61e02dd134df6f82",
+      "resource": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/cs-demo-useast1/9f297f4fc26277ab",
       "resource_type": null,
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: targetless_alb on arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/cs-demo-useast1/61e02dd134df6f82\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_lb_target_group_attachment\" \"cloudsentinel_target\" {\n  target_group_arn = \"<TARGET_GROUP_ARN>\"\n  target_id        = \"<TARGET_ID>\"\n  port             = <APPLICATION_PORT>\n}",
+      "terraform_patch": "# Finding: targetless_alb on arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/cs-demo-useast1/9f297f4fc26277ab\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_lb_target_group_attachment\" \"cloudsentinel_target\" {\n  target_group_arn = \"<TARGET_GROUP_ARN>\"\n  target_id        = \"<TARGET_ID>\"\n  port             = <APPLICATION_PORT>\n}",
       "title": "Application Load Balancer has no target groups"
     },
     {
@@ -430,12 +430,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources i-eb815a8d5d7aa9666 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1"
+        "aws ec2 create-tags --resources i-dedb9b5afdbfb9b6e --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 60.74,
       "evidence": "Missing tags: Owner, Environment, CostCenter. Type t3.large; state running.",
-      "id": "missing_required_tags:us-east-1:i-eb815a8d5d7aa9666",
+      "id": "missing_required_tags:us-east-1:i-dedb9b5afdbfb9b6e",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -443,11 +443,11 @@
       ],
       "region": "us-east-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "i-eb815a8d5d7aa9666",
+      "resource": "i-dedb9b5afdbfb9b6e",
       "resource_type": "ec2",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on i-eb815a8d5d7aa9666\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_i_eb815a8d5d7aa9666\" {\n  resource_id = \"i-eb815a8d5d7aa9666\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_i_eb815a8d5d7aa9666\" {\n  resource_id = \"i-eb815a8d5d7aa9666\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_i_eb815a8d5d7aa9666\" {\n  resource_id = \"i-eb815a8d5d7aa9666\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on i-dedb9b5afdbfb9b6e\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_i_dedb9b5afdbfb9b6e\" {\n  resource_id = \"i-dedb9b5afdbfb9b6e\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_i_dedb9b5afdbfb9b6e\" {\n  resource_id = \"i-dedb9b5afdbfb9b6e\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_i_dedb9b5afdbfb9b6e\" {\n  resource_id = \"i-dedb9b5afdbfb9b6e\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EC2 resource is missing required FinOps tags"
     },
     {
@@ -455,12 +455,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources i-d983afea4a81d47a7 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1"
+        "aws ec2 create-tags --resources i-b1663489b6dfdfd19 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Missing tags: Owner, Environment, CostCenter. Type t3.micro; state stopped.",
-      "id": "missing_required_tags:us-east-1:i-d983afea4a81d47a7",
+      "id": "missing_required_tags:us-east-1:i-b1663489b6dfdfd19",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -468,11 +468,11 @@
       ],
       "region": "us-east-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "i-d983afea4a81d47a7",
+      "resource": "i-b1663489b6dfdfd19",
       "resource_type": "ec2",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on i-d983afea4a81d47a7\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_i_d983afea4a81d47a7\" {\n  resource_id = \"i-d983afea4a81d47a7\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_i_d983afea4a81d47a7\" {\n  resource_id = \"i-d983afea4a81d47a7\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_i_d983afea4a81d47a7\" {\n  resource_id = \"i-d983afea4a81d47a7\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on i-b1663489b6dfdfd19\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_i_b1663489b6dfdfd19\" {\n  resource_id = \"i-b1663489b6dfdfd19\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_i_b1663489b6dfdfd19\" {\n  resource_id = \"i-b1663489b6dfdfd19\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_i_b1663489b6dfdfd19\" {\n  resource_id = \"i-b1663489b6dfdfd19\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EC2 resource is missing required FinOps tags"
     },
     {
@@ -480,12 +480,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources vol-2d2ccdc5266451e70 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1"
+        "aws ec2 create-tags --resources vol-26e807368c11c63bf --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 8.0,
       "evidence": "Missing tags: Owner, Environment, CostCenter. 100 GiB volume.",
-      "id": "missing_required_tags:us-east-1:vol-2d2ccdc5266451e70",
+      "id": "missing_required_tags:us-east-1:vol-26e807368c11c63bf",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -493,11 +493,11 @@
       ],
       "region": "us-east-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "vol-2d2ccdc5266451e70",
+      "resource": "vol-26e807368c11c63bf",
       "resource_type": "ebs",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on vol-2d2ccdc5266451e70\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_2d2ccdc5266451e70\" {\n  resource_id = \"vol-2d2ccdc5266451e70\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_2d2ccdc5266451e70\" {\n  resource_id = \"vol-2d2ccdc5266451e70\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_2d2ccdc5266451e70\" {\n  resource_id = \"vol-2d2ccdc5266451e70\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on vol-26e807368c11c63bf\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_26e807368c11c63bf\" {\n  resource_id = \"vol-26e807368c11c63bf\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_26e807368c11c63bf\" {\n  resource_id = \"vol-26e807368c11c63bf\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_26e807368c11c63bf\" {\n  resource_id = \"vol-26e807368c11c63bf\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EBS resource is missing required FinOps tags"
     },
     {
@@ -505,12 +505,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources vol-e77aadf0962edd481 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1"
+        "aws ec2 create-tags --resources vol-46e576989d8b2ebd1 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0.64,
       "evidence": "Missing tags: Owner, Environment, CostCenter. 8 GiB volume.",
-      "id": "missing_required_tags:us-east-1:vol-e77aadf0962edd481",
+      "id": "missing_required_tags:us-east-1:vol-46e576989d8b2ebd1",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -518,11 +518,11 @@
       ],
       "region": "us-east-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "vol-e77aadf0962edd481",
+      "resource": "vol-46e576989d8b2ebd1",
       "resource_type": "ebs",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on vol-e77aadf0962edd481\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_e77aadf0962edd481\" {\n  resource_id = \"vol-e77aadf0962edd481\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_e77aadf0962edd481\" {\n  resource_id = \"vol-e77aadf0962edd481\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_e77aadf0962edd481\" {\n  resource_id = \"vol-e77aadf0962edd481\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on vol-46e576989d8b2ebd1\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_46e576989d8b2ebd1\" {\n  resource_id = \"vol-46e576989d8b2ebd1\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_46e576989d8b2ebd1\" {\n  resource_id = \"vol-46e576989d8b2ebd1\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_46e576989d8b2ebd1\" {\n  resource_id = \"vol-46e576989d8b2ebd1\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EBS resource is missing required FinOps tags"
     },
     {
@@ -530,12 +530,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources vol-2bd9878a305e9c749 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1"
+        "aws ec2 create-tags --resources vol-a54d83c592dc836ac --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0.64,
       "evidence": "Missing tags: Owner, Environment, CostCenter. 8 GiB volume.",
-      "id": "missing_required_tags:us-east-1:vol-2bd9878a305e9c749",
+      "id": "missing_required_tags:us-east-1:vol-a54d83c592dc836ac",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -543,11 +543,11 @@
       ],
       "region": "us-east-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "vol-2bd9878a305e9c749",
+      "resource": "vol-a54d83c592dc836ac",
       "resource_type": "ebs",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on vol-2bd9878a305e9c749\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_2bd9878a305e9c749\" {\n  resource_id = \"vol-2bd9878a305e9c749\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_2bd9878a305e9c749\" {\n  resource_id = \"vol-2bd9878a305e9c749\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_2bd9878a305e9c749\" {\n  resource_id = \"vol-2bd9878a305e9c749\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on vol-a54d83c592dc836ac\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_a54d83c592dc836ac\" {\n  resource_id = \"vol-a54d83c592dc836ac\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_a54d83c592dc836ac\" {\n  resource_id = \"vol-a54d83c592dc836ac\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_a54d83c592dc836ac\" {\n  resource_id = \"vol-a54d83c592dc836ac\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EBS resource is missing required FinOps tags"
     },
     {
@@ -555,12 +555,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources vol-4488f6506e5cc151c --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1"
+        "aws ec2 create-tags --resources vol-4d317fb2979b8cbbc --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0.64,
       "evidence": "Missing tags: Owner, Environment, CostCenter. 8 GiB volume.",
-      "id": "missing_required_tags:us-east-1:vol-4488f6506e5cc151c",
+      "id": "missing_required_tags:us-east-1:vol-4d317fb2979b8cbbc",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -568,11 +568,11 @@
       ],
       "region": "us-east-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "vol-4488f6506e5cc151c",
+      "resource": "vol-4d317fb2979b8cbbc",
       "resource_type": "ebs",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on vol-4488f6506e5cc151c\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_4488f6506e5cc151c\" {\n  resource_id = \"vol-4488f6506e5cc151c\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_4488f6506e5cc151c\" {\n  resource_id = \"vol-4488f6506e5cc151c\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_4488f6506e5cc151c\" {\n  resource_id = \"vol-4488f6506e5cc151c\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on vol-4d317fb2979b8cbbc\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_4d317fb2979b8cbbc\" {\n  resource_id = \"vol-4d317fb2979b8cbbc\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_4d317fb2979b8cbbc\" {\n  resource_id = \"vol-4d317fb2979b8cbbc\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_4d317fb2979b8cbbc\" {\n  resource_id = \"vol-4d317fb2979b8cbbc\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EBS resource is missing required FinOps tags"
     },
     {
@@ -580,12 +580,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources vol-f41f3908a39ea5d98 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1"
+        "aws ec2 create-tags --resources vol-819a12d658f091d73 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0.64,
       "evidence": "Missing tags: Owner, Environment, CostCenter. 8 GiB volume.",
-      "id": "missing_required_tags:us-east-1:vol-f41f3908a39ea5d98",
+      "id": "missing_required_tags:us-east-1:vol-819a12d658f091d73",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -593,11 +593,11 @@
       ],
       "region": "us-east-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "vol-f41f3908a39ea5d98",
+      "resource": "vol-819a12d658f091d73",
       "resource_type": "ebs",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on vol-f41f3908a39ea5d98\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_f41f3908a39ea5d98\" {\n  resource_id = \"vol-f41f3908a39ea5d98\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_f41f3908a39ea5d98\" {\n  resource_id = \"vol-f41f3908a39ea5d98\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_f41f3908a39ea5d98\" {\n  resource_id = \"vol-f41f3908a39ea5d98\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on vol-819a12d658f091d73\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_819a12d658f091d73\" {\n  resource_id = \"vol-819a12d658f091d73\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_819a12d658f091d73\" {\n  resource_id = \"vol-819a12d658f091d73\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_819a12d658f091d73\" {\n  resource_id = \"vol-819a12d658f091d73\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EBS resource is missing required FinOps tags"
     },
     {
@@ -605,12 +605,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources vol-36c44e01c9521917d --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1"
+        "aws ec2 create-tags --resources vol-4b804f2f2942c56d4 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region us-east-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 1.6,
       "evidence": "Missing tags: Owner, Environment, CostCenter. 20 GiB volume.",
-      "id": "missing_required_tags:us-east-1:vol-36c44e01c9521917d",
+      "id": "missing_required_tags:us-east-1:vol-4b804f2f2942c56d4",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -618,11 +618,11 @@
       ],
       "region": "us-east-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "vol-36c44e01c9521917d",
+      "resource": "vol-4b804f2f2942c56d4",
       "resource_type": "ebs",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on vol-36c44e01c9521917d\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_36c44e01c9521917d\" {\n  resource_id = \"vol-36c44e01c9521917d\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_36c44e01c9521917d\" {\n  resource_id = \"vol-36c44e01c9521917d\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_36c44e01c9521917d\" {\n  resource_id = \"vol-36c44e01c9521917d\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on vol-4b804f2f2942c56d4\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_4b804f2f2942c56d4\" {\n  resource_id = \"vol-4b804f2f2942c56d4\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_4b804f2f2942c56d4\" {\n  resource_id = \"vol-4b804f2f2942c56d4\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_4b804f2f2942c56d4\" {\n  resource_id = \"vol-4b804f2f2942c56d4\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EBS resource is missing required FinOps tags"
     },
     {
@@ -690,20 +690,20 @@
       "check": "unattached_ebs",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 delete-volume --volume-id vol-e391a36434490132a --region ap-south-1"
+        "aws ec2 delete-volume --volume-id vol-9b2285308ab3ede55 --region ap-south-1"
       ],
       "estimated_monthly_savings": 8.0,
       "estimated_monthly_spend": 8.0,
       "evidence": "100 GiB volume in available state.",
-      "id": "unattached_ebs:ap-south-1:vol-e391a36434490132a",
+      "id": "unattached_ebs:ap-south-1:vol-9b2285308ab3ede55",
       "missing_tags": [],
       "region": "ap-south-1",
       "remediation": "Snapshot if needed, then delete the unused volume.",
-      "resource": "vol-e391a36434490132a",
+      "resource": "vol-9b2285308ab3ede55",
       "resource_type": null,
       "severity": "MEDIUM",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unattached_ebs on vol-e391a36434490132a\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address with the current Terraform resource address.\nremoved {\n  from = aws_ebs_volume.unused\n  lifecycle { destroy = true }\n}",
+      "terraform_patch": "# Finding: unattached_ebs on vol-9b2285308ab3ede55\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address with the current Terraform resource address.\nremoved {\n  from = aws_ebs_volume.unused\n  lifecycle { destroy = true }\n}",
       "title": "Unattached EBS volume"
     },
     {
@@ -711,20 +711,20 @@
       "check": "unattached_ebs",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 delete-volume --volume-id vol-3b7160c37827d6ec0 --region ap-south-1"
+        "aws ec2 delete-volume --volume-id vol-bab92394e0dbb8ed9 --region ap-south-1"
       ],
       "estimated_monthly_savings": 1.6,
       "estimated_monthly_spend": 1.6,
       "evidence": "20 GiB volume in available state.",
-      "id": "unattached_ebs:ap-south-1:vol-3b7160c37827d6ec0",
+      "id": "unattached_ebs:ap-south-1:vol-bab92394e0dbb8ed9",
       "missing_tags": [],
       "region": "ap-south-1",
       "remediation": "Snapshot if needed, then delete the unused volume.",
-      "resource": "vol-3b7160c37827d6ec0",
+      "resource": "vol-bab92394e0dbb8ed9",
       "resource_type": null,
       "severity": "MEDIUM",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unattached_ebs on vol-3b7160c37827d6ec0\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address with the current Terraform resource address.\nremoved {\n  from = aws_ebs_volume.unused\n  lifecycle { destroy = true }\n}",
+      "terraform_patch": "# Finding: unattached_ebs on vol-bab92394e0dbb8ed9\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address with the current Terraform resource address.\nremoved {\n  from = aws_ebs_volume.unused\n  lifecycle { destroy = true }\n}",
       "title": "Unattached EBS volume"
     },
     {
@@ -732,20 +732,20 @@
       "check": "stopped_instance",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 terminate-instances --instance-ids i-e2291f28b4cda625c --region ap-south-1"
+        "aws ec2 terminate-instances --instance-ids i-b198cba8ecca2709c --region ap-south-1"
       ],
       "estimated_monthly_savings": 1.28,
       "estimated_monthly_spend": 1.28,
       "evidence": "Instance is stopped; 16 GiB of mapped EBS storage remains billable.",
-      "id": "stopped_instance:ap-south-1:i-e2291f28b4cda625c",
+      "id": "stopped_instance:ap-south-1:i-b198cba8ecca2709c",
       "missing_tags": [],
       "region": "ap-south-1",
       "remediation": "Terminate only if no longer needed; review retained volumes separately.",
-      "resource": "i-e2291f28b4cda625c",
+      "resource": "i-b198cba8ecca2709c",
       "resource_type": null,
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: stopped_instance on i-e2291f28b4cda625c\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the existing aws_instance setting in its source module; apply can stop/restart it.\nresource \"aws_instance\" \"cloudsentinel_rightsize\" {\n  # Preserve the existing AMI, networking, IAM profile, and storage settings.\n  instance_type = \"<SUGGESTED_INSTANCE_TYPE>\"\n}",
+      "terraform_patch": "# Finding: stopped_instance on i-b198cba8ecca2709c\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the existing aws_instance setting in its source module; apply can stop/restart it.\nresource \"aws_instance\" \"cloudsentinel_rightsize\" {\n  # Preserve the existing AMI, networking, IAM profile, and storage settings.\n  instance_type = \"<SUGGESTED_INSTANCE_TYPE>\"\n}",
       "title": "Stopped EC2 instance retains storage"
     },
     {
@@ -753,20 +753,20 @@
       "check": "unassociated_eip",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 release-address --allocation-id eipalloc-42624accc746b7cea --region ap-south-1"
+        "aws ec2 release-address --allocation-id eipalloc-8f5fddbf249f49716 --region ap-south-1"
       ],
       "estimated_monthly_savings": 3.65,
       "estimated_monthly_spend": 3.65,
       "evidence": "Elastic IP has no instance/network interface association.",
-      "id": "unassociated_eip:ap-south-1:eipalloc-42624accc746b7cea",
+      "id": "unassociated_eip:ap-south-1:eipalloc-8f5fddbf249f49716",
       "missing_tags": [],
       "region": "ap-south-1",
       "remediation": "Release the address if it is no longer required.",
-      "resource": "eipalloc-42624accc746b7cea",
+      "resource": "eipalloc-8f5fddbf249f49716",
       "resource_type": null,
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unassociated_eip on eipalloc-42624accc746b7cea\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address with the current Terraform resource address after confirming unused.\nremoved {\n  from = aws_eip.unassociated\n  lifecycle { destroy = true }\n}",
+      "terraform_patch": "# Finding: unassociated_eip on eipalloc-8f5fddbf249f49716\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address with the current Terraform resource address after confirming unused.\nremoved {\n  from = aws_eip.unassociated\n  lifecycle { destroy = true }\n}",
       "title": "Unassociated Elastic IP address"
     },
     {
@@ -776,20 +776,20 @@
         "CIS AWS Foundations Benchmark v3.0.0 5.2"
       ],
       "cli_commands": [
-        "aws ec2 revoke-security-group-ingress --group-id sg-f15b1c0af362c5427 --protocol tcp --port 22 --cidr 0.0.0.0/0 --region ap-south-1"
+        "aws ec2 revoke-security-group-ingress --group-id sg-34cd49d71107c3dca --protocol tcp --port 22 --cidr 0.0.0.0/0 --region ap-south-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "demo-open-apsouth1 allows 0.0.0.0/0 on TCP port 22.",
-      "id": "open_security_group:ap-south-1:sg-f15b1c0af362c5427:22",
+      "id": "open_security_group:ap-south-1:sg-34cd49d71107c3dca:22",
       "missing_tags": [],
       "region": "ap-south-1",
       "remediation": "Restrict the inbound rule to trusted source CIDRs or remove it.",
-      "resource": "sg-f15b1c0af362c5427:22",
+      "resource": "sg-34cd49d71107c3dca:22",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: open_security_group on sg-f15b1c0af362c5427:22\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_vpc_security_group_ingress_rule\" \"cloudsentinel_restricted\" {\n  security_group_id = \"sg-f15b1c0af362c5427\"\n  ip_protocol       = \"tcp\"\n  from_port         = 22\n  to_port           = 22\n  cidr_ipv4         = \"<TRUSTED_CIDR>\"\n}",
+      "terraform_patch": "# Finding: open_security_group on sg-34cd49d71107c3dca:22\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_vpc_security_group_ingress_rule\" \"cloudsentinel_restricted\" {\n  security_group_id = \"sg-34cd49d71107c3dca\"\n  ip_protocol       = \"tcp\"\n  from_port         = 22\n  to_port           = 22\n  cidr_ipv4         = \"<TRUSTED_CIDR>\"\n}",
       "title": "Security group exposes sensitive port 22 to the internet"
     },
     {
@@ -799,20 +799,20 @@
         "CloudSentinel custom baseline (no direct CIS Foundations control)"
       ],
       "cli_commands": [
-        "aws ec2 revoke-security-group-ingress --group-id sg-f15b1c0af362c5427 --protocol tcp --port 3306 --cidr 0.0.0.0/0 --region ap-south-1"
+        "aws ec2 revoke-security-group-ingress --group-id sg-34cd49d71107c3dca --protocol tcp --port 3306 --cidr 0.0.0.0/0 --region ap-south-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "demo-open-apsouth1 allows 0.0.0.0/0 on TCP port 3306.",
-      "id": "open_security_group:ap-south-1:sg-f15b1c0af362c5427:3306",
+      "id": "open_security_group:ap-south-1:sg-34cd49d71107c3dca:3306",
       "missing_tags": [],
       "region": "ap-south-1",
       "remediation": "Restrict the inbound rule to trusted source CIDRs or remove it.",
-      "resource": "sg-f15b1c0af362c5427:3306",
+      "resource": "sg-34cd49d71107c3dca:3306",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: open_security_group on sg-f15b1c0af362c5427:3306\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_vpc_security_group_ingress_rule\" \"cloudsentinel_restricted\" {\n  security_group_id = \"sg-f15b1c0af362c5427\"\n  ip_protocol       = \"tcp\"\n  from_port         = 3306\n  to_port           = 3306\n  cidr_ipv4         = \"<TRUSTED_CIDR>\"\n}",
+      "terraform_patch": "# Finding: open_security_group on sg-34cd49d71107c3dca:3306\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_vpc_security_group_ingress_rule\" \"cloudsentinel_restricted\" {\n  security_group_id = \"sg-34cd49d71107c3dca\"\n  ip_protocol       = \"tcp\"\n  from_port         = 3306\n  to_port           = 3306\n  cidr_ipv4         = \"<TRUSTED_CIDR>\"\n}",
       "title": "Security group exposes sensitive port 3306 to the internet"
     },
     {
@@ -820,20 +820,20 @@
       "check": "old_ebs_snapshot",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 delete-snapshot --snapshot-id snap-4a09179d8e83aca21 --region ap-south-1"
+        "aws ec2 delete-snapshot --snapshot-id snap-0573902abd4b86f11 --region ap-south-1"
       ],
       "estimated_monthly_savings": 1.0,
       "estimated_monthly_spend": 1.0,
       "evidence": "Snapshot age exceeds 90 days; source volume size is 20 GiB.",
-      "id": "old_ebs_snapshot:ap-south-1:snap-4a09179d8e83aca21",
+      "id": "old_ebs_snapshot:ap-south-1:snap-0573902abd4b86f11",
       "missing_tags": [],
       "region": "ap-south-1",
       "remediation": "Confirm retention requirements, then delete the obsolete snapshot.",
-      "resource": "snap-4a09179d8e83aca21",
+      "resource": "snap-0573902abd4b86f11",
       "resource_type": null,
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: old_ebs_snapshot on snap-4a09179d8e83aca21\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address and apply only after retention approval.\nremoved {\n  from = aws_ebs_snapshot.expired\n  lifecycle { destroy = true }\n}",
+      "terraform_patch": "# Finding: old_ebs_snapshot on snap-0573902abd4b86f11\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address and apply only after retention approval.\nremoved {\n  from = aws_ebs_snapshot.expired\n  lifecycle { destroy = true }\n}",
       "title": "EBS snapshot is older than 90 days"
     },
     {
@@ -843,21 +843,21 @@
         "CloudSentinel custom baseline (existing-volume encryption migration)"
       ],
       "cli_commands": [
-        "aws ec2 create-snapshot --volume-id vol-e391a36434490132a --description 'pre-encryption migration' --region ap-south-1",
+        "aws ec2 create-snapshot --volume-id vol-9b2285308ab3ede55 --description 'pre-encryption migration' --region ap-south-1",
         "aws ec2 copy-snapshot --source-region ap-south-1 --source-snapshot-id SNAPSHOT_ID --encrypted --region ap-south-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Volume is 100 GiB and Encrypted=false.",
-      "id": "unencrypted_ebs:ap-south-1:vol-e391a36434490132a",
+      "id": "unencrypted_ebs:ap-south-1:vol-9b2285308ab3ede55",
       "missing_tags": [],
       "region": "ap-south-1",
       "remediation": "Migrate through an encrypted snapshot/volume; EBS encryption cannot be enabled in place.",
-      "resource": "vol-e391a36434490132a",
+      "resource": "vol-9b2285308ab3ede55",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unencrypted_ebs on vol-e391a36434490132a\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
+      "terraform_patch": "# Finding: unencrypted_ebs on vol-9b2285308ab3ede55\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
       "title": "EBS volume is not encrypted at rest"
     },
     {
@@ -867,21 +867,21 @@
         "CloudSentinel custom baseline (existing-volume encryption migration)"
       ],
       "cli_commands": [
-        "aws ec2 create-snapshot --volume-id vol-cd0a5a0416806ea8c --description 'pre-encryption migration' --region ap-south-1",
+        "aws ec2 create-snapshot --volume-id vol-ede7f630794f01b94 --description 'pre-encryption migration' --region ap-south-1",
         "aws ec2 copy-snapshot --source-region ap-south-1 --source-snapshot-id SNAPSHOT_ID --encrypted --region ap-south-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Volume is 8 GiB and Encrypted=false.",
-      "id": "unencrypted_ebs:ap-south-1:vol-cd0a5a0416806ea8c",
+      "id": "unencrypted_ebs:ap-south-1:vol-ede7f630794f01b94",
       "missing_tags": [],
       "region": "ap-south-1",
       "remediation": "Migrate through an encrypted snapshot/volume; EBS encryption cannot be enabled in place.",
-      "resource": "vol-cd0a5a0416806ea8c",
+      "resource": "vol-ede7f630794f01b94",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unencrypted_ebs on vol-cd0a5a0416806ea8c\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
+      "terraform_patch": "# Finding: unencrypted_ebs on vol-ede7f630794f01b94\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
       "title": "EBS volume is not encrypted at rest"
     },
     {
@@ -891,21 +891,21 @@
         "CloudSentinel custom baseline (existing-volume encryption migration)"
       ],
       "cli_commands": [
-        "aws ec2 create-snapshot --volume-id vol-2655bd4fa9e8e7db7 --description 'pre-encryption migration' --region ap-south-1",
+        "aws ec2 create-snapshot --volume-id vol-26ac4448033e00721 --description 'pre-encryption migration' --region ap-south-1",
         "aws ec2 copy-snapshot --source-region ap-south-1 --source-snapshot-id SNAPSHOT_ID --encrypted --region ap-south-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Volume is 8 GiB and Encrypted=false.",
-      "id": "unencrypted_ebs:ap-south-1:vol-2655bd4fa9e8e7db7",
+      "id": "unencrypted_ebs:ap-south-1:vol-26ac4448033e00721",
       "missing_tags": [],
       "region": "ap-south-1",
       "remediation": "Migrate through an encrypted snapshot/volume; EBS encryption cannot be enabled in place.",
-      "resource": "vol-2655bd4fa9e8e7db7",
+      "resource": "vol-26ac4448033e00721",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unencrypted_ebs on vol-2655bd4fa9e8e7db7\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
+      "terraform_patch": "# Finding: unencrypted_ebs on vol-26ac4448033e00721\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
       "title": "EBS volume is not encrypted at rest"
     },
     {
@@ -915,21 +915,21 @@
         "CloudSentinel custom baseline (existing-volume encryption migration)"
       ],
       "cli_commands": [
-        "aws ec2 create-snapshot --volume-id vol-aa0af03b2fe170e6b --description 'pre-encryption migration' --region ap-south-1",
+        "aws ec2 create-snapshot --volume-id vol-19cfbe610ce6bd423 --description 'pre-encryption migration' --region ap-south-1",
         "aws ec2 copy-snapshot --source-region ap-south-1 --source-snapshot-id SNAPSHOT_ID --encrypted --region ap-south-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Volume is 8 GiB and Encrypted=false.",
-      "id": "unencrypted_ebs:ap-south-1:vol-aa0af03b2fe170e6b",
+      "id": "unencrypted_ebs:ap-south-1:vol-19cfbe610ce6bd423",
       "missing_tags": [],
       "region": "ap-south-1",
       "remediation": "Migrate through an encrypted snapshot/volume; EBS encryption cannot be enabled in place.",
-      "resource": "vol-aa0af03b2fe170e6b",
+      "resource": "vol-19cfbe610ce6bd423",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unencrypted_ebs on vol-aa0af03b2fe170e6b\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
+      "terraform_patch": "# Finding: unencrypted_ebs on vol-19cfbe610ce6bd423\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
       "title": "EBS volume is not encrypted at rest"
     },
     {
@@ -939,21 +939,21 @@
         "CloudSentinel custom baseline (existing-volume encryption migration)"
       ],
       "cli_commands": [
-        "aws ec2 create-snapshot --volume-id vol-ba9940842615a8cef --description 'pre-encryption migration' --region ap-south-1",
+        "aws ec2 create-snapshot --volume-id vol-137b41410f12d1de2 --description 'pre-encryption migration' --region ap-south-1",
         "aws ec2 copy-snapshot --source-region ap-south-1 --source-snapshot-id SNAPSHOT_ID --encrypted --region ap-south-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Volume is 8 GiB and Encrypted=false.",
-      "id": "unencrypted_ebs:ap-south-1:vol-ba9940842615a8cef",
+      "id": "unencrypted_ebs:ap-south-1:vol-137b41410f12d1de2",
       "missing_tags": [],
       "region": "ap-south-1",
       "remediation": "Migrate through an encrypted snapshot/volume; EBS encryption cannot be enabled in place.",
-      "resource": "vol-ba9940842615a8cef",
+      "resource": "vol-137b41410f12d1de2",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unencrypted_ebs on vol-ba9940842615a8cef\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
+      "terraform_patch": "# Finding: unencrypted_ebs on vol-137b41410f12d1de2\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
       "title": "EBS volume is not encrypted at rest"
     },
     {
@@ -963,21 +963,21 @@
         "CloudSentinel custom baseline (existing-volume encryption migration)"
       ],
       "cli_commands": [
-        "aws ec2 create-snapshot --volume-id vol-3b7160c37827d6ec0 --description 'pre-encryption migration' --region ap-south-1",
+        "aws ec2 create-snapshot --volume-id vol-bab92394e0dbb8ed9 --description 'pre-encryption migration' --region ap-south-1",
         "aws ec2 copy-snapshot --source-region ap-south-1 --source-snapshot-id SNAPSHOT_ID --encrypted --region ap-south-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Volume is 20 GiB and Encrypted=false.",
-      "id": "unencrypted_ebs:ap-south-1:vol-3b7160c37827d6ec0",
+      "id": "unencrypted_ebs:ap-south-1:vol-bab92394e0dbb8ed9",
       "missing_tags": [],
       "region": "ap-south-1",
       "remediation": "Migrate through an encrypted snapshot/volume; EBS encryption cannot be enabled in place.",
-      "resource": "vol-3b7160c37827d6ec0",
+      "resource": "vol-bab92394e0dbb8ed9",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unencrypted_ebs on vol-3b7160c37827d6ec0\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
+      "terraform_patch": "# Finding: unencrypted_ebs on vol-bab92394e0dbb8ed9\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
       "title": "EBS volume is not encrypted at rest"
     },
     {
@@ -1032,22 +1032,22 @@
       "check": "underutilized_ec2",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 stop-instances --instance-ids i-f1b34886a264e5522 --region ap-south-1",
-        "aws ec2 modify-instance-attribute --instance-id i-f1b34886a264e5522 --instance-type Value=t3.medium --region ap-south-1",
-        "aws ec2 start-instances --instance-ids i-f1b34886a264e5522 --region ap-south-1"
+        "aws ec2 stop-instances --instance-ids i-a76d5d3366db9431e --region ap-south-1",
+        "aws ec2 modify-instance-attribute --instance-id i-a76d5d3366db9431e --instance-type Value=t3.medium --region ap-south-1",
+        "aws ec2 start-instances --instance-ids i-a76d5d3366db9431e --region ap-south-1"
       ],
       "estimated_monthly_savings": 32.8,
       "estimated_monthly_spend": 65.6,
       "evidence": "14-day average CPU was 3.0% for t3.large; suggested next size is t3.medium.",
-      "id": "underutilized_ec2:ap-south-1:i-f1b34886a264e5522",
+      "id": "underutilized_ec2:ap-south-1:i-a76d5d3366db9431e",
       "missing_tags": [],
       "region": "ap-south-1",
       "remediation": "Validate memory, network, and application latency before downsizing; then observe after change.",
-      "resource": "i-f1b34886a264e5522",
+      "resource": "i-a76d5d3366db9431e",
       "resource_type": null,
       "severity": "MEDIUM",
       "supporting_files": [],
-      "terraform_patch": "# Finding: underutilized_ec2 on i-f1b34886a264e5522\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the existing aws_instance setting in its source module; apply can stop/restart it.\nresource \"aws_instance\" \"cloudsentinel_rightsize\" {\n  # Preserve the existing AMI, networking, IAM profile, and storage settings.\n  instance_type = \"t3.medium\"\n}",
+      "terraform_patch": "# Finding: underutilized_ec2 on i-a76d5d3366db9431e\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the existing aws_instance setting in its source module; apply can stop/restart it.\nresource \"aws_instance\" \"cloudsentinel_rightsize\" {\n  # Preserve the existing AMI, networking, IAM profile, and storage settings.\n  instance_type = \"t3.medium\"\n}",
       "title": "EC2 instance is underutilized"
     },
     {
@@ -1055,20 +1055,20 @@
       "check": "idle_nat_gateway",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 delete-nat-gateway --nat-gateway-id nat-ae296cccad9d48057 --region ap-south-1"
+        "aws ec2 delete-nat-gateway --nat-gateway-id nat-e0a230fcb719cd3f2 --region ap-south-1"
       ],
       "estimated_monthly_savings": 32.4,
       "estimated_monthly_spend": 32.4,
       "evidence": "Mean hourly BytesOutToDestination was 0 bytes (idle threshold: 1 MB/hour).",
-      "id": "idle_nat_gateway:ap-south-1:nat-ae296cccad9d48057",
+      "id": "idle_nat_gateway:ap-south-1:nat-e0a230fcb719cd3f2",
       "missing_tags": [],
       "region": "ap-south-1",
       "remediation": "Confirm no private subnet route depends on this gateway; remove its routes and gateway if unused.",
-      "resource": "nat-ae296cccad9d48057",
+      "resource": "nat-e0a230fcb719cd3f2",
       "resource_type": null,
       "severity": "MEDIUM",
       "supporting_files": [],
-      "terraform_patch": "# Finding: idle_nat_gateway on nat-ae296cccad9d48057\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address after checking dependent private-subnet routes.\nremoved {\n  from = aws_nat_gateway.unused\n  lifecycle { destroy = true }\n}",
+      "terraform_patch": "# Finding: idle_nat_gateway on nat-e0a230fcb719cd3f2\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address after checking dependent private-subnet routes.\nremoved {\n  from = aws_nat_gateway.unused\n  lifecycle { destroy = true }\n}",
       "title": "NAT Gateway has negligible 14-day outbound traffic"
     },
     {
@@ -1076,20 +1076,20 @@
       "check": "targetless_alb",
       "cis_controls": [],
       "cli_commands": [
-        "aws elbv2 delete-load-balancer --load-balancer-arn arn:aws:elasticloadbalancing:ap-south-1:123456789012:loadbalancer/app/cs-demo-apsouth1/54762d5990b172ac --region ap-south-1"
+        "aws elbv2 delete-load-balancer --load-balancer-arn arn:aws:elasticloadbalancing:ap-south-1:123456789012:loadbalancer/app/cs-demo-apsouth1/438a74fb9c333c09 --region ap-south-1"
       ],
       "estimated_monthly_savings": 16.2,
       "estimated_monthly_spend": 16.2,
       "evidence": "ALB cs-demo-apsouth1 has no target groups with registered targets; estimated baseline charge is $16.20/month.",
-      "id": "targetless_alb:ap-south-1:arn:aws:elasticloadbalancing:ap-south-1:123456789012:loadbalancer/app/cs-demo-apsouth1/54762d5990b172ac",
+      "id": "targetless_alb:ap-south-1:arn:aws:elasticloadbalancing:ap-south-1:123456789012:loadbalancer/app/cs-demo-apsouth1/438a74fb9c333c09",
       "missing_tags": [],
       "region": "ap-south-1",
       "remediation": "Attach an intended target group or delete the unused load balancer after checking DNS and listeners.",
-      "resource": "arn:aws:elasticloadbalancing:ap-south-1:123456789012:loadbalancer/app/cs-demo-apsouth1/54762d5990b172ac",
+      "resource": "arn:aws:elasticloadbalancing:ap-south-1:123456789012:loadbalancer/app/cs-demo-apsouth1/438a74fb9c333c09",
       "resource_type": null,
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: targetless_alb on arn:aws:elasticloadbalancing:ap-south-1:123456789012:loadbalancer/app/cs-demo-apsouth1/54762d5990b172ac\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_lb_target_group_attachment\" \"cloudsentinel_target\" {\n  target_group_arn = \"<TARGET_GROUP_ARN>\"\n  target_id        = \"<TARGET_ID>\"\n  port             = <APPLICATION_PORT>\n}",
+      "terraform_patch": "# Finding: targetless_alb on arn:aws:elasticloadbalancing:ap-south-1:123456789012:loadbalancer/app/cs-demo-apsouth1/438a74fb9c333c09\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_lb_target_group_attachment\" \"cloudsentinel_target\" {\n  target_group_arn = \"<TARGET_GROUP_ARN>\"\n  target_id        = \"<TARGET_ID>\"\n  port             = <APPLICATION_PORT>\n}",
       "title": "Application Load Balancer has no target groups"
     },
     {
@@ -1097,12 +1097,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources i-f1b34886a264e5522 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1"
+        "aws ec2 create-tags --resources i-a76d5d3366db9431e --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 65.6,
       "evidence": "Missing tags: Owner, Environment, CostCenter. Type t3.large; state running.",
-      "id": "missing_required_tags:ap-south-1:i-f1b34886a264e5522",
+      "id": "missing_required_tags:ap-south-1:i-a76d5d3366db9431e",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -1110,11 +1110,11 @@
       ],
       "region": "ap-south-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "i-f1b34886a264e5522",
+      "resource": "i-a76d5d3366db9431e",
       "resource_type": "ec2",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on i-f1b34886a264e5522\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_i_f1b34886a264e5522\" {\n  resource_id = \"i-f1b34886a264e5522\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_i_f1b34886a264e5522\" {\n  resource_id = \"i-f1b34886a264e5522\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_i_f1b34886a264e5522\" {\n  resource_id = \"i-f1b34886a264e5522\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on i-a76d5d3366db9431e\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_i_a76d5d3366db9431e\" {\n  resource_id = \"i-a76d5d3366db9431e\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_i_a76d5d3366db9431e\" {\n  resource_id = \"i-a76d5d3366db9431e\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_i_a76d5d3366db9431e\" {\n  resource_id = \"i-a76d5d3366db9431e\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EC2 resource is missing required FinOps tags"
     },
     {
@@ -1122,12 +1122,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources i-e2291f28b4cda625c --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1"
+        "aws ec2 create-tags --resources i-b198cba8ecca2709c --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Missing tags: Owner, Environment, CostCenter. Type t3.micro; state stopped.",
-      "id": "missing_required_tags:ap-south-1:i-e2291f28b4cda625c",
+      "id": "missing_required_tags:ap-south-1:i-b198cba8ecca2709c",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -1135,11 +1135,11 @@
       ],
       "region": "ap-south-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "i-e2291f28b4cda625c",
+      "resource": "i-b198cba8ecca2709c",
       "resource_type": "ec2",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on i-e2291f28b4cda625c\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_i_e2291f28b4cda625c\" {\n  resource_id = \"i-e2291f28b4cda625c\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_i_e2291f28b4cda625c\" {\n  resource_id = \"i-e2291f28b4cda625c\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_i_e2291f28b4cda625c\" {\n  resource_id = \"i-e2291f28b4cda625c\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on i-b198cba8ecca2709c\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_i_b198cba8ecca2709c\" {\n  resource_id = \"i-b198cba8ecca2709c\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_i_b198cba8ecca2709c\" {\n  resource_id = \"i-b198cba8ecca2709c\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_i_b198cba8ecca2709c\" {\n  resource_id = \"i-b198cba8ecca2709c\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EC2 resource is missing required FinOps tags"
     },
     {
@@ -1147,12 +1147,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources vol-e391a36434490132a --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1"
+        "aws ec2 create-tags --resources vol-9b2285308ab3ede55 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 8.0,
       "evidence": "Missing tags: Owner, Environment, CostCenter. 100 GiB volume.",
-      "id": "missing_required_tags:ap-south-1:vol-e391a36434490132a",
+      "id": "missing_required_tags:ap-south-1:vol-9b2285308ab3ede55",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -1160,11 +1160,11 @@
       ],
       "region": "ap-south-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "vol-e391a36434490132a",
+      "resource": "vol-9b2285308ab3ede55",
       "resource_type": "ebs",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on vol-e391a36434490132a\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_e391a36434490132a\" {\n  resource_id = \"vol-e391a36434490132a\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_e391a36434490132a\" {\n  resource_id = \"vol-e391a36434490132a\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_e391a36434490132a\" {\n  resource_id = \"vol-e391a36434490132a\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on vol-9b2285308ab3ede55\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_9b2285308ab3ede55\" {\n  resource_id = \"vol-9b2285308ab3ede55\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_9b2285308ab3ede55\" {\n  resource_id = \"vol-9b2285308ab3ede55\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_9b2285308ab3ede55\" {\n  resource_id = \"vol-9b2285308ab3ede55\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EBS resource is missing required FinOps tags"
     },
     {
@@ -1172,12 +1172,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources vol-cd0a5a0416806ea8c --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1"
+        "aws ec2 create-tags --resources vol-ede7f630794f01b94 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0.64,
       "evidence": "Missing tags: Owner, Environment, CostCenter. 8 GiB volume.",
-      "id": "missing_required_tags:ap-south-1:vol-cd0a5a0416806ea8c",
+      "id": "missing_required_tags:ap-south-1:vol-ede7f630794f01b94",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -1185,11 +1185,11 @@
       ],
       "region": "ap-south-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "vol-cd0a5a0416806ea8c",
+      "resource": "vol-ede7f630794f01b94",
       "resource_type": "ebs",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on vol-cd0a5a0416806ea8c\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_cd0a5a0416806ea8c\" {\n  resource_id = \"vol-cd0a5a0416806ea8c\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_cd0a5a0416806ea8c\" {\n  resource_id = \"vol-cd0a5a0416806ea8c\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_cd0a5a0416806ea8c\" {\n  resource_id = \"vol-cd0a5a0416806ea8c\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on vol-ede7f630794f01b94\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_ede7f630794f01b94\" {\n  resource_id = \"vol-ede7f630794f01b94\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_ede7f630794f01b94\" {\n  resource_id = \"vol-ede7f630794f01b94\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_ede7f630794f01b94\" {\n  resource_id = \"vol-ede7f630794f01b94\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EBS resource is missing required FinOps tags"
     },
     {
@@ -1197,12 +1197,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources vol-2655bd4fa9e8e7db7 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1"
+        "aws ec2 create-tags --resources vol-26ac4448033e00721 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0.64,
       "evidence": "Missing tags: Owner, Environment, CostCenter. 8 GiB volume.",
-      "id": "missing_required_tags:ap-south-1:vol-2655bd4fa9e8e7db7",
+      "id": "missing_required_tags:ap-south-1:vol-26ac4448033e00721",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -1210,11 +1210,11 @@
       ],
       "region": "ap-south-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "vol-2655bd4fa9e8e7db7",
+      "resource": "vol-26ac4448033e00721",
       "resource_type": "ebs",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on vol-2655bd4fa9e8e7db7\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_2655bd4fa9e8e7db7\" {\n  resource_id = \"vol-2655bd4fa9e8e7db7\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_2655bd4fa9e8e7db7\" {\n  resource_id = \"vol-2655bd4fa9e8e7db7\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_2655bd4fa9e8e7db7\" {\n  resource_id = \"vol-2655bd4fa9e8e7db7\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on vol-26ac4448033e00721\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_26ac4448033e00721\" {\n  resource_id = \"vol-26ac4448033e00721\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_26ac4448033e00721\" {\n  resource_id = \"vol-26ac4448033e00721\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_26ac4448033e00721\" {\n  resource_id = \"vol-26ac4448033e00721\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EBS resource is missing required FinOps tags"
     },
     {
@@ -1222,12 +1222,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources vol-aa0af03b2fe170e6b --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1"
+        "aws ec2 create-tags --resources vol-19cfbe610ce6bd423 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0.64,
       "evidence": "Missing tags: Owner, Environment, CostCenter. 8 GiB volume.",
-      "id": "missing_required_tags:ap-south-1:vol-aa0af03b2fe170e6b",
+      "id": "missing_required_tags:ap-south-1:vol-19cfbe610ce6bd423",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -1235,11 +1235,11 @@
       ],
       "region": "ap-south-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "vol-aa0af03b2fe170e6b",
+      "resource": "vol-19cfbe610ce6bd423",
       "resource_type": "ebs",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on vol-aa0af03b2fe170e6b\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_aa0af03b2fe170e6b\" {\n  resource_id = \"vol-aa0af03b2fe170e6b\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_aa0af03b2fe170e6b\" {\n  resource_id = \"vol-aa0af03b2fe170e6b\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_aa0af03b2fe170e6b\" {\n  resource_id = \"vol-aa0af03b2fe170e6b\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on vol-19cfbe610ce6bd423\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_19cfbe610ce6bd423\" {\n  resource_id = \"vol-19cfbe610ce6bd423\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_19cfbe610ce6bd423\" {\n  resource_id = \"vol-19cfbe610ce6bd423\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_19cfbe610ce6bd423\" {\n  resource_id = \"vol-19cfbe610ce6bd423\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EBS resource is missing required FinOps tags"
     },
     {
@@ -1247,12 +1247,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources vol-ba9940842615a8cef --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1"
+        "aws ec2 create-tags --resources vol-137b41410f12d1de2 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0.64,
       "evidence": "Missing tags: Owner, Environment, CostCenter. 8 GiB volume.",
-      "id": "missing_required_tags:ap-south-1:vol-ba9940842615a8cef",
+      "id": "missing_required_tags:ap-south-1:vol-137b41410f12d1de2",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -1260,11 +1260,11 @@
       ],
       "region": "ap-south-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "vol-ba9940842615a8cef",
+      "resource": "vol-137b41410f12d1de2",
       "resource_type": "ebs",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on vol-ba9940842615a8cef\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_ba9940842615a8cef\" {\n  resource_id = \"vol-ba9940842615a8cef\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_ba9940842615a8cef\" {\n  resource_id = \"vol-ba9940842615a8cef\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_ba9940842615a8cef\" {\n  resource_id = \"vol-ba9940842615a8cef\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on vol-137b41410f12d1de2\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_137b41410f12d1de2\" {\n  resource_id = \"vol-137b41410f12d1de2\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_137b41410f12d1de2\" {\n  resource_id = \"vol-137b41410f12d1de2\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_137b41410f12d1de2\" {\n  resource_id = \"vol-137b41410f12d1de2\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EBS resource is missing required FinOps tags"
     },
     {
@@ -1272,12 +1272,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources vol-3b7160c37827d6ec0 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1"
+        "aws ec2 create-tags --resources vol-bab92394e0dbb8ed9 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region ap-south-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 1.6,
       "evidence": "Missing tags: Owner, Environment, CostCenter. 20 GiB volume.",
-      "id": "missing_required_tags:ap-south-1:vol-3b7160c37827d6ec0",
+      "id": "missing_required_tags:ap-south-1:vol-bab92394e0dbb8ed9",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -1285,11 +1285,11 @@
       ],
       "region": "ap-south-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "vol-3b7160c37827d6ec0",
+      "resource": "vol-bab92394e0dbb8ed9",
       "resource_type": "ebs",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on vol-3b7160c37827d6ec0\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_3b7160c37827d6ec0\" {\n  resource_id = \"vol-3b7160c37827d6ec0\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_3b7160c37827d6ec0\" {\n  resource_id = \"vol-3b7160c37827d6ec0\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_3b7160c37827d6ec0\" {\n  resource_id = \"vol-3b7160c37827d6ec0\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on vol-bab92394e0dbb8ed9\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_bab92394e0dbb8ed9\" {\n  resource_id = \"vol-bab92394e0dbb8ed9\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_bab92394e0dbb8ed9\" {\n  resource_id = \"vol-bab92394e0dbb8ed9\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_bab92394e0dbb8ed9\" {\n  resource_id = \"vol-bab92394e0dbb8ed9\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EBS resource is missing required FinOps tags"
     },
     {
@@ -1357,20 +1357,20 @@
       "check": "unattached_ebs",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 delete-volume --volume-id vol-e18cf0fbc357f67e3 --region eu-west-1"
+        "aws ec2 delete-volume --volume-id vol-e40dc9a7f0dd18228 --region eu-west-1"
       ],
       "estimated_monthly_savings": 8.0,
       "estimated_monthly_spend": 8.0,
       "evidence": "100 GiB volume in available state.",
-      "id": "unattached_ebs:eu-west-1:vol-e18cf0fbc357f67e3",
+      "id": "unattached_ebs:eu-west-1:vol-e40dc9a7f0dd18228",
       "missing_tags": [],
       "region": "eu-west-1",
       "remediation": "Snapshot if needed, then delete the unused volume.",
-      "resource": "vol-e18cf0fbc357f67e3",
+      "resource": "vol-e40dc9a7f0dd18228",
       "resource_type": null,
       "severity": "MEDIUM",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unattached_ebs on vol-e18cf0fbc357f67e3\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address with the current Terraform resource address.\nremoved {\n  from = aws_ebs_volume.unused\n  lifecycle { destroy = true }\n}",
+      "terraform_patch": "# Finding: unattached_ebs on vol-e40dc9a7f0dd18228\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address with the current Terraform resource address.\nremoved {\n  from = aws_ebs_volume.unused\n  lifecycle { destroy = true }\n}",
       "title": "Unattached EBS volume"
     },
     {
@@ -1378,20 +1378,20 @@
       "check": "unattached_ebs",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 delete-volume --volume-id vol-5b554c69a98d791a9 --region eu-west-1"
+        "aws ec2 delete-volume --volume-id vol-d9b8925cd245a525a --region eu-west-1"
       ],
       "estimated_monthly_savings": 1.6,
       "estimated_monthly_spend": 1.6,
       "evidence": "20 GiB volume in available state.",
-      "id": "unattached_ebs:eu-west-1:vol-5b554c69a98d791a9",
+      "id": "unattached_ebs:eu-west-1:vol-d9b8925cd245a525a",
       "missing_tags": [],
       "region": "eu-west-1",
       "remediation": "Snapshot if needed, then delete the unused volume.",
-      "resource": "vol-5b554c69a98d791a9",
+      "resource": "vol-d9b8925cd245a525a",
       "resource_type": null,
       "severity": "MEDIUM",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unattached_ebs on vol-5b554c69a98d791a9\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address with the current Terraform resource address.\nremoved {\n  from = aws_ebs_volume.unused\n  lifecycle { destroy = true }\n}",
+      "terraform_patch": "# Finding: unattached_ebs on vol-d9b8925cd245a525a\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address with the current Terraform resource address.\nremoved {\n  from = aws_ebs_volume.unused\n  lifecycle { destroy = true }\n}",
       "title": "Unattached EBS volume"
     },
     {
@@ -1399,20 +1399,20 @@
       "check": "stopped_instance",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 terminate-instances --instance-ids i-ff1b2147142408e95 --region eu-west-1"
+        "aws ec2 terminate-instances --instance-ids i-64cc3c0a5e915eaf5 --region eu-west-1"
       ],
       "estimated_monthly_savings": 1.28,
       "estimated_monthly_spend": 1.28,
       "evidence": "Instance is stopped; 16 GiB of mapped EBS storage remains billable.",
-      "id": "stopped_instance:eu-west-1:i-ff1b2147142408e95",
+      "id": "stopped_instance:eu-west-1:i-64cc3c0a5e915eaf5",
       "missing_tags": [],
       "region": "eu-west-1",
       "remediation": "Terminate only if no longer needed; review retained volumes separately.",
-      "resource": "i-ff1b2147142408e95",
+      "resource": "i-64cc3c0a5e915eaf5",
       "resource_type": null,
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: stopped_instance on i-ff1b2147142408e95\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the existing aws_instance setting in its source module; apply can stop/restart it.\nresource \"aws_instance\" \"cloudsentinel_rightsize\" {\n  # Preserve the existing AMI, networking, IAM profile, and storage settings.\n  instance_type = \"<SUGGESTED_INSTANCE_TYPE>\"\n}",
+      "terraform_patch": "# Finding: stopped_instance on i-64cc3c0a5e915eaf5\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the existing aws_instance setting in its source module; apply can stop/restart it.\nresource \"aws_instance\" \"cloudsentinel_rightsize\" {\n  # Preserve the existing AMI, networking, IAM profile, and storage settings.\n  instance_type = \"<SUGGESTED_INSTANCE_TYPE>\"\n}",
       "title": "Stopped EC2 instance retains storage"
     },
     {
@@ -1420,20 +1420,20 @@
       "check": "unassociated_eip",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 release-address --allocation-id eipalloc-e5bc381fc6db5da2e --region eu-west-1"
+        "aws ec2 release-address --allocation-id eipalloc-661c423e82c5017e7 --region eu-west-1"
       ],
       "estimated_monthly_savings": 3.65,
       "estimated_monthly_spend": 3.65,
       "evidence": "Elastic IP has no instance/network interface association.",
-      "id": "unassociated_eip:eu-west-1:eipalloc-e5bc381fc6db5da2e",
+      "id": "unassociated_eip:eu-west-1:eipalloc-661c423e82c5017e7",
       "missing_tags": [],
       "region": "eu-west-1",
       "remediation": "Release the address if it is no longer required.",
-      "resource": "eipalloc-e5bc381fc6db5da2e",
+      "resource": "eipalloc-661c423e82c5017e7",
       "resource_type": null,
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unassociated_eip on eipalloc-e5bc381fc6db5da2e\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address with the current Terraform resource address after confirming unused.\nremoved {\n  from = aws_eip.unassociated\n  lifecycle { destroy = true }\n}",
+      "terraform_patch": "# Finding: unassociated_eip on eipalloc-661c423e82c5017e7\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address with the current Terraform resource address after confirming unused.\nremoved {\n  from = aws_eip.unassociated\n  lifecycle { destroy = true }\n}",
       "title": "Unassociated Elastic IP address"
     },
     {
@@ -1443,20 +1443,20 @@
         "CIS AWS Foundations Benchmark v3.0.0 5.2"
       ],
       "cli_commands": [
-        "aws ec2 revoke-security-group-ingress --group-id sg-541c1bafc6ae510ee --protocol tcp --port 22 --cidr 0.0.0.0/0 --region eu-west-1"
+        "aws ec2 revoke-security-group-ingress --group-id sg-d1161fd6680e01cf1 --protocol tcp --port 22 --cidr 0.0.0.0/0 --region eu-west-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "demo-open-euwest1 allows 0.0.0.0/0 on TCP port 22.",
-      "id": "open_security_group:eu-west-1:sg-541c1bafc6ae510ee:22",
+      "id": "open_security_group:eu-west-1:sg-d1161fd6680e01cf1:22",
       "missing_tags": [],
       "region": "eu-west-1",
       "remediation": "Restrict the inbound rule to trusted source CIDRs or remove it.",
-      "resource": "sg-541c1bafc6ae510ee:22",
+      "resource": "sg-d1161fd6680e01cf1:22",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: open_security_group on sg-541c1bafc6ae510ee:22\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_vpc_security_group_ingress_rule\" \"cloudsentinel_restricted\" {\n  security_group_id = \"sg-541c1bafc6ae510ee\"\n  ip_protocol       = \"tcp\"\n  from_port         = 22\n  to_port           = 22\n  cidr_ipv4         = \"<TRUSTED_CIDR>\"\n}",
+      "terraform_patch": "# Finding: open_security_group on sg-d1161fd6680e01cf1:22\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_vpc_security_group_ingress_rule\" \"cloudsentinel_restricted\" {\n  security_group_id = \"sg-d1161fd6680e01cf1\"\n  ip_protocol       = \"tcp\"\n  from_port         = 22\n  to_port           = 22\n  cidr_ipv4         = \"<TRUSTED_CIDR>\"\n}",
       "title": "Security group exposes sensitive port 22 to the internet"
     },
     {
@@ -1466,20 +1466,20 @@
         "CloudSentinel custom baseline (no direct CIS Foundations control)"
       ],
       "cli_commands": [
-        "aws ec2 revoke-security-group-ingress --group-id sg-541c1bafc6ae510ee --protocol tcp --port 3306 --cidr 0.0.0.0/0 --region eu-west-1"
+        "aws ec2 revoke-security-group-ingress --group-id sg-d1161fd6680e01cf1 --protocol tcp --port 3306 --cidr 0.0.0.0/0 --region eu-west-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "demo-open-euwest1 allows 0.0.0.0/0 on TCP port 3306.",
-      "id": "open_security_group:eu-west-1:sg-541c1bafc6ae510ee:3306",
+      "id": "open_security_group:eu-west-1:sg-d1161fd6680e01cf1:3306",
       "missing_tags": [],
       "region": "eu-west-1",
       "remediation": "Restrict the inbound rule to trusted source CIDRs or remove it.",
-      "resource": "sg-541c1bafc6ae510ee:3306",
+      "resource": "sg-d1161fd6680e01cf1:3306",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: open_security_group on sg-541c1bafc6ae510ee:3306\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_vpc_security_group_ingress_rule\" \"cloudsentinel_restricted\" {\n  security_group_id = \"sg-541c1bafc6ae510ee\"\n  ip_protocol       = \"tcp\"\n  from_port         = 3306\n  to_port           = 3306\n  cidr_ipv4         = \"<TRUSTED_CIDR>\"\n}",
+      "terraform_patch": "# Finding: open_security_group on sg-d1161fd6680e01cf1:3306\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_vpc_security_group_ingress_rule\" \"cloudsentinel_restricted\" {\n  security_group_id = \"sg-d1161fd6680e01cf1\"\n  ip_protocol       = \"tcp\"\n  from_port         = 3306\n  to_port           = 3306\n  cidr_ipv4         = \"<TRUSTED_CIDR>\"\n}",
       "title": "Security group exposes sensitive port 3306 to the internet"
     },
     {
@@ -1487,20 +1487,20 @@
       "check": "old_ebs_snapshot",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 delete-snapshot --snapshot-id snap-e7685d1d6aa7e9060 --region eu-west-1"
+        "aws ec2 delete-snapshot --snapshot-id snap-ede5cff156dc237a7 --region eu-west-1"
       ],
       "estimated_monthly_savings": 1.0,
       "estimated_monthly_spend": 1.0,
       "evidence": "Snapshot age exceeds 90 days; source volume size is 20 GiB.",
-      "id": "old_ebs_snapshot:eu-west-1:snap-e7685d1d6aa7e9060",
+      "id": "old_ebs_snapshot:eu-west-1:snap-ede5cff156dc237a7",
       "missing_tags": [],
       "region": "eu-west-1",
       "remediation": "Confirm retention requirements, then delete the obsolete snapshot.",
-      "resource": "snap-e7685d1d6aa7e9060",
+      "resource": "snap-ede5cff156dc237a7",
       "resource_type": null,
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: old_ebs_snapshot on snap-e7685d1d6aa7e9060\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address and apply only after retention approval.\nremoved {\n  from = aws_ebs_snapshot.expired\n  lifecycle { destroy = true }\n}",
+      "terraform_patch": "# Finding: old_ebs_snapshot on snap-ede5cff156dc237a7\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address and apply only after retention approval.\nremoved {\n  from = aws_ebs_snapshot.expired\n  lifecycle { destroy = true }\n}",
       "title": "EBS snapshot is older than 90 days"
     },
     {
@@ -1510,21 +1510,21 @@
         "CloudSentinel custom baseline (existing-volume encryption migration)"
       ],
       "cli_commands": [
-        "aws ec2 create-snapshot --volume-id vol-e18cf0fbc357f67e3 --description 'pre-encryption migration' --region eu-west-1",
+        "aws ec2 create-snapshot --volume-id vol-e40dc9a7f0dd18228 --description 'pre-encryption migration' --region eu-west-1",
         "aws ec2 copy-snapshot --source-region eu-west-1 --source-snapshot-id SNAPSHOT_ID --encrypted --region eu-west-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Volume is 100 GiB and Encrypted=false.",
-      "id": "unencrypted_ebs:eu-west-1:vol-e18cf0fbc357f67e3",
+      "id": "unencrypted_ebs:eu-west-1:vol-e40dc9a7f0dd18228",
       "missing_tags": [],
       "region": "eu-west-1",
       "remediation": "Migrate through an encrypted snapshot/volume; EBS encryption cannot be enabled in place.",
-      "resource": "vol-e18cf0fbc357f67e3",
+      "resource": "vol-e40dc9a7f0dd18228",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unencrypted_ebs on vol-e18cf0fbc357f67e3\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
+      "terraform_patch": "# Finding: unencrypted_ebs on vol-e40dc9a7f0dd18228\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
       "title": "EBS volume is not encrypted at rest"
     },
     {
@@ -1534,21 +1534,21 @@
         "CloudSentinel custom baseline (existing-volume encryption migration)"
       ],
       "cli_commands": [
-        "aws ec2 create-snapshot --volume-id vol-9c78e64ba9d835633 --description 'pre-encryption migration' --region eu-west-1",
+        "aws ec2 create-snapshot --volume-id vol-47b2d164434140ee0 --description 'pre-encryption migration' --region eu-west-1",
         "aws ec2 copy-snapshot --source-region eu-west-1 --source-snapshot-id SNAPSHOT_ID --encrypted --region eu-west-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Volume is 8 GiB and Encrypted=false.",
-      "id": "unencrypted_ebs:eu-west-1:vol-9c78e64ba9d835633",
+      "id": "unencrypted_ebs:eu-west-1:vol-47b2d164434140ee0",
       "missing_tags": [],
       "region": "eu-west-1",
       "remediation": "Migrate through an encrypted snapshot/volume; EBS encryption cannot be enabled in place.",
-      "resource": "vol-9c78e64ba9d835633",
+      "resource": "vol-47b2d164434140ee0",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unencrypted_ebs on vol-9c78e64ba9d835633\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
+      "terraform_patch": "# Finding: unencrypted_ebs on vol-47b2d164434140ee0\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
       "title": "EBS volume is not encrypted at rest"
     },
     {
@@ -1558,21 +1558,21 @@
         "CloudSentinel custom baseline (existing-volume encryption migration)"
       ],
       "cli_commands": [
-        "aws ec2 create-snapshot --volume-id vol-329c66617f5a901de --description 'pre-encryption migration' --region eu-west-1",
+        "aws ec2 create-snapshot --volume-id vol-a8ac0b977e1d5e7d4 --description 'pre-encryption migration' --region eu-west-1",
         "aws ec2 copy-snapshot --source-region eu-west-1 --source-snapshot-id SNAPSHOT_ID --encrypted --region eu-west-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Volume is 8 GiB and Encrypted=false.",
-      "id": "unencrypted_ebs:eu-west-1:vol-329c66617f5a901de",
+      "id": "unencrypted_ebs:eu-west-1:vol-a8ac0b977e1d5e7d4",
       "missing_tags": [],
       "region": "eu-west-1",
       "remediation": "Migrate through an encrypted snapshot/volume; EBS encryption cannot be enabled in place.",
-      "resource": "vol-329c66617f5a901de",
+      "resource": "vol-a8ac0b977e1d5e7d4",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unencrypted_ebs on vol-329c66617f5a901de\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
+      "terraform_patch": "# Finding: unencrypted_ebs on vol-a8ac0b977e1d5e7d4\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
       "title": "EBS volume is not encrypted at rest"
     },
     {
@@ -1582,21 +1582,21 @@
         "CloudSentinel custom baseline (existing-volume encryption migration)"
       ],
       "cli_commands": [
-        "aws ec2 create-snapshot --volume-id vol-f191763f672761d9f --description 'pre-encryption migration' --region eu-west-1",
+        "aws ec2 create-snapshot --volume-id vol-e6037608f77c90ce1 --description 'pre-encryption migration' --region eu-west-1",
         "aws ec2 copy-snapshot --source-region eu-west-1 --source-snapshot-id SNAPSHOT_ID --encrypted --region eu-west-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Volume is 8 GiB and Encrypted=false.",
-      "id": "unencrypted_ebs:eu-west-1:vol-f191763f672761d9f",
+      "id": "unencrypted_ebs:eu-west-1:vol-e6037608f77c90ce1",
       "missing_tags": [],
       "region": "eu-west-1",
       "remediation": "Migrate through an encrypted snapshot/volume; EBS encryption cannot be enabled in place.",
-      "resource": "vol-f191763f672761d9f",
+      "resource": "vol-e6037608f77c90ce1",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unencrypted_ebs on vol-f191763f672761d9f\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
+      "terraform_patch": "# Finding: unencrypted_ebs on vol-e6037608f77c90ce1\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
       "title": "EBS volume is not encrypted at rest"
     },
     {
@@ -1606,21 +1606,21 @@
         "CloudSentinel custom baseline (existing-volume encryption migration)"
       ],
       "cli_commands": [
-        "aws ec2 create-snapshot --volume-id vol-29ed9aadf99a3dca9 --description 'pre-encryption migration' --region eu-west-1",
+        "aws ec2 create-snapshot --volume-id vol-1f25ebfa3dd964e49 --description 'pre-encryption migration' --region eu-west-1",
         "aws ec2 copy-snapshot --source-region eu-west-1 --source-snapshot-id SNAPSHOT_ID --encrypted --region eu-west-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Volume is 8 GiB and Encrypted=false.",
-      "id": "unencrypted_ebs:eu-west-1:vol-29ed9aadf99a3dca9",
+      "id": "unencrypted_ebs:eu-west-1:vol-1f25ebfa3dd964e49",
       "missing_tags": [],
       "region": "eu-west-1",
       "remediation": "Migrate through an encrypted snapshot/volume; EBS encryption cannot be enabled in place.",
-      "resource": "vol-29ed9aadf99a3dca9",
+      "resource": "vol-1f25ebfa3dd964e49",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unencrypted_ebs on vol-29ed9aadf99a3dca9\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
+      "terraform_patch": "# Finding: unencrypted_ebs on vol-1f25ebfa3dd964e49\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
       "title": "EBS volume is not encrypted at rest"
     },
     {
@@ -1630,21 +1630,21 @@
         "CloudSentinel custom baseline (existing-volume encryption migration)"
       ],
       "cli_commands": [
-        "aws ec2 create-snapshot --volume-id vol-5b554c69a98d791a9 --description 'pre-encryption migration' --region eu-west-1",
+        "aws ec2 create-snapshot --volume-id vol-d9b8925cd245a525a --description 'pre-encryption migration' --region eu-west-1",
         "aws ec2 copy-snapshot --source-region eu-west-1 --source-snapshot-id SNAPSHOT_ID --encrypted --region eu-west-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Volume is 20 GiB and Encrypted=false.",
-      "id": "unencrypted_ebs:eu-west-1:vol-5b554c69a98d791a9",
+      "id": "unencrypted_ebs:eu-west-1:vol-d9b8925cd245a525a",
       "missing_tags": [],
       "region": "eu-west-1",
       "remediation": "Migrate through an encrypted snapshot/volume; EBS encryption cannot be enabled in place.",
-      "resource": "vol-5b554c69a98d791a9",
+      "resource": "vol-d9b8925cd245a525a",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: unencrypted_ebs on vol-5b554c69a98d791a9\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
+      "terraform_patch": "# Finding: unencrypted_ebs on vol-d9b8925cd245a525a\n# Adapt/import this block into the resource's existing Terraform state.\n# Existing EBS volumes cannot be encrypted in place. Snapshot, copy with encryption,\n# create a replacement volume, and migrate/reattach it during a maintenance window.\nresource \"aws_ebs_snapshot_copy\" \"encrypted_copy\" {\n  source_snapshot_id = \"<SNAPSHOT_ID>\"\n  source_region      = \"<SOURCE_REGION>\"\n  encrypted          = true\n}",
       "title": "EBS volume is not encrypted at rest"
     },
     {
@@ -1699,22 +1699,22 @@
       "check": "underutilized_ec2",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 stop-instances --instance-ids i-09092be5fb0f38d14 --region eu-west-1",
-        "aws ec2 modify-instance-attribute --instance-id i-09092be5fb0f38d14 --instance-type Value=t3.medium --region eu-west-1",
-        "aws ec2 start-instances --instance-ids i-09092be5fb0f38d14 --region eu-west-1"
+        "aws ec2 stop-instances --instance-ids i-0ef7948212c588fbf --region eu-west-1",
+        "aws ec2 modify-instance-attribute --instance-id i-0ef7948212c588fbf --instance-type Value=t3.medium --region eu-west-1",
+        "aws ec2 start-instances --instance-ids i-0ef7948212c588fbf --region eu-west-1"
       ],
       "estimated_monthly_savings": 33.4,
       "estimated_monthly_spend": 66.81,
       "evidence": "14-day average CPU was 3.0% for t3.large; suggested next size is t3.medium.",
-      "id": "underutilized_ec2:eu-west-1:i-09092be5fb0f38d14",
+      "id": "underutilized_ec2:eu-west-1:i-0ef7948212c588fbf",
       "missing_tags": [],
       "region": "eu-west-1",
       "remediation": "Validate memory, network, and application latency before downsizing; then observe after change.",
-      "resource": "i-09092be5fb0f38d14",
+      "resource": "i-0ef7948212c588fbf",
       "resource_type": null,
       "severity": "MEDIUM",
       "supporting_files": [],
-      "terraform_patch": "# Finding: underutilized_ec2 on i-09092be5fb0f38d14\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the existing aws_instance setting in its source module; apply can stop/restart it.\nresource \"aws_instance\" \"cloudsentinel_rightsize\" {\n  # Preserve the existing AMI, networking, IAM profile, and storage settings.\n  instance_type = \"t3.medium\"\n}",
+      "terraform_patch": "# Finding: underutilized_ec2 on i-0ef7948212c588fbf\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the existing aws_instance setting in its source module; apply can stop/restart it.\nresource \"aws_instance\" \"cloudsentinel_rightsize\" {\n  # Preserve the existing AMI, networking, IAM profile, and storage settings.\n  instance_type = \"t3.medium\"\n}",
       "title": "EC2 instance is underutilized"
     },
     {
@@ -1722,20 +1722,20 @@
       "check": "idle_nat_gateway",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 delete-nat-gateway --nat-gateway-id nat-ddcc93c1fe4f41043 --region eu-west-1"
+        "aws ec2 delete-nat-gateway --nat-gateway-id nat-0b6ba8cb84e8ae3a7 --region eu-west-1"
       ],
       "estimated_monthly_savings": 32.4,
       "estimated_monthly_spend": 32.4,
       "evidence": "Mean hourly BytesOutToDestination was 0 bytes (idle threshold: 1 MB/hour).",
-      "id": "idle_nat_gateway:eu-west-1:nat-ddcc93c1fe4f41043",
+      "id": "idle_nat_gateway:eu-west-1:nat-0b6ba8cb84e8ae3a7",
       "missing_tags": [],
       "region": "eu-west-1",
       "remediation": "Confirm no private subnet route depends on this gateway; remove its routes and gateway if unused.",
-      "resource": "nat-ddcc93c1fe4f41043",
+      "resource": "nat-0b6ba8cb84e8ae3a7",
       "resource_type": null,
       "severity": "MEDIUM",
       "supporting_files": [],
-      "terraform_patch": "# Finding: idle_nat_gateway on nat-ddcc93c1fe4f41043\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address after checking dependent private-subnet routes.\nremoved {\n  from = aws_nat_gateway.unused\n  lifecycle { destroy = true }\n}",
+      "terraform_patch": "# Finding: idle_nat_gateway on nat-0b6ba8cb84e8ae3a7\n# Adapt/import this block into the resource's existing Terraform state.\n# Replace the address after checking dependent private-subnet routes.\nremoved {\n  from = aws_nat_gateway.unused\n  lifecycle { destroy = true }\n}",
       "title": "NAT Gateway has negligible 14-day outbound traffic"
     },
     {
@@ -1743,20 +1743,20 @@
       "check": "targetless_alb",
       "cis_controls": [],
       "cli_commands": [
-        "aws elbv2 delete-load-balancer --load-balancer-arn arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/cs-demo-euwest1/9794461f9070b9ef --region eu-west-1"
+        "aws elbv2 delete-load-balancer --load-balancer-arn arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/cs-demo-euwest1/cf6e7837ceb511e9 --region eu-west-1"
       ],
       "estimated_monthly_savings": 16.2,
       "estimated_monthly_spend": 16.2,
       "evidence": "ALB cs-demo-euwest1 has no target groups with registered targets; estimated baseline charge is $16.20/month.",
-      "id": "targetless_alb:eu-west-1:arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/cs-demo-euwest1/9794461f9070b9ef",
+      "id": "targetless_alb:eu-west-1:arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/cs-demo-euwest1/cf6e7837ceb511e9",
       "missing_tags": [],
       "region": "eu-west-1",
       "remediation": "Attach an intended target group or delete the unused load balancer after checking DNS and listeners.",
-      "resource": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/cs-demo-euwest1/9794461f9070b9ef",
+      "resource": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/cs-demo-euwest1/cf6e7837ceb511e9",
       "resource_type": null,
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: targetless_alb on arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/cs-demo-euwest1/9794461f9070b9ef\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_lb_target_group_attachment\" \"cloudsentinel_target\" {\n  target_group_arn = \"<TARGET_GROUP_ARN>\"\n  target_id        = \"<TARGET_ID>\"\n  port             = <APPLICATION_PORT>\n}",
+      "terraform_patch": "# Finding: targetless_alb on arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/cs-demo-euwest1/cf6e7837ceb511e9\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_lb_target_group_attachment\" \"cloudsentinel_target\" {\n  target_group_arn = \"<TARGET_GROUP_ARN>\"\n  target_id        = \"<TARGET_ID>\"\n  port             = <APPLICATION_PORT>\n}",
       "title": "Application Load Balancer has no target groups"
     },
     {
@@ -1764,12 +1764,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources i-09092be5fb0f38d14 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1"
+        "aws ec2 create-tags --resources i-0ef7948212c588fbf --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 66.81,
       "evidence": "Missing tags: Owner, Environment, CostCenter. Type t3.large; state running.",
-      "id": "missing_required_tags:eu-west-1:i-09092be5fb0f38d14",
+      "id": "missing_required_tags:eu-west-1:i-0ef7948212c588fbf",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -1777,11 +1777,11 @@
       ],
       "region": "eu-west-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "i-09092be5fb0f38d14",
+      "resource": "i-0ef7948212c588fbf",
       "resource_type": "ec2",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on i-09092be5fb0f38d14\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_i_09092be5fb0f38d14\" {\n  resource_id = \"i-09092be5fb0f38d14\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_i_09092be5fb0f38d14\" {\n  resource_id = \"i-09092be5fb0f38d14\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_i_09092be5fb0f38d14\" {\n  resource_id = \"i-09092be5fb0f38d14\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on i-0ef7948212c588fbf\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_i_0ef7948212c588fbf\" {\n  resource_id = \"i-0ef7948212c588fbf\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_i_0ef7948212c588fbf\" {\n  resource_id = \"i-0ef7948212c588fbf\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_i_0ef7948212c588fbf\" {\n  resource_id = \"i-0ef7948212c588fbf\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EC2 resource is missing required FinOps tags"
     },
     {
@@ -1789,12 +1789,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources i-ff1b2147142408e95 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1"
+        "aws ec2 create-tags --resources i-64cc3c0a5e915eaf5 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Missing tags: Owner, Environment, CostCenter. Type t3.micro; state stopped.",
-      "id": "missing_required_tags:eu-west-1:i-ff1b2147142408e95",
+      "id": "missing_required_tags:eu-west-1:i-64cc3c0a5e915eaf5",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -1802,11 +1802,11 @@
       ],
       "region": "eu-west-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "i-ff1b2147142408e95",
+      "resource": "i-64cc3c0a5e915eaf5",
       "resource_type": "ec2",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on i-ff1b2147142408e95\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_i_ff1b2147142408e95\" {\n  resource_id = \"i-ff1b2147142408e95\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_i_ff1b2147142408e95\" {\n  resource_id = \"i-ff1b2147142408e95\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_i_ff1b2147142408e95\" {\n  resource_id = \"i-ff1b2147142408e95\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on i-64cc3c0a5e915eaf5\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_i_64cc3c0a5e915eaf5\" {\n  resource_id = \"i-64cc3c0a5e915eaf5\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_i_64cc3c0a5e915eaf5\" {\n  resource_id = \"i-64cc3c0a5e915eaf5\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_i_64cc3c0a5e915eaf5\" {\n  resource_id = \"i-64cc3c0a5e915eaf5\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EC2 resource is missing required FinOps tags"
     },
     {
@@ -1814,12 +1814,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources vol-e18cf0fbc357f67e3 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1"
+        "aws ec2 create-tags --resources vol-e40dc9a7f0dd18228 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 8.0,
       "evidence": "Missing tags: Owner, Environment, CostCenter. 100 GiB volume.",
-      "id": "missing_required_tags:eu-west-1:vol-e18cf0fbc357f67e3",
+      "id": "missing_required_tags:eu-west-1:vol-e40dc9a7f0dd18228",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -1827,11 +1827,11 @@
       ],
       "region": "eu-west-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "vol-e18cf0fbc357f67e3",
+      "resource": "vol-e40dc9a7f0dd18228",
       "resource_type": "ebs",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on vol-e18cf0fbc357f67e3\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_e18cf0fbc357f67e3\" {\n  resource_id = \"vol-e18cf0fbc357f67e3\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_e18cf0fbc357f67e3\" {\n  resource_id = \"vol-e18cf0fbc357f67e3\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_e18cf0fbc357f67e3\" {\n  resource_id = \"vol-e18cf0fbc357f67e3\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on vol-e40dc9a7f0dd18228\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_e40dc9a7f0dd18228\" {\n  resource_id = \"vol-e40dc9a7f0dd18228\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_e40dc9a7f0dd18228\" {\n  resource_id = \"vol-e40dc9a7f0dd18228\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_e40dc9a7f0dd18228\" {\n  resource_id = \"vol-e40dc9a7f0dd18228\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EBS resource is missing required FinOps tags"
     },
     {
@@ -1839,12 +1839,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources vol-9c78e64ba9d835633 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1"
+        "aws ec2 create-tags --resources vol-47b2d164434140ee0 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0.64,
       "evidence": "Missing tags: Owner, Environment, CostCenter. 8 GiB volume.",
-      "id": "missing_required_tags:eu-west-1:vol-9c78e64ba9d835633",
+      "id": "missing_required_tags:eu-west-1:vol-47b2d164434140ee0",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -1852,11 +1852,11 @@
       ],
       "region": "eu-west-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "vol-9c78e64ba9d835633",
+      "resource": "vol-47b2d164434140ee0",
       "resource_type": "ebs",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on vol-9c78e64ba9d835633\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_9c78e64ba9d835633\" {\n  resource_id = \"vol-9c78e64ba9d835633\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_9c78e64ba9d835633\" {\n  resource_id = \"vol-9c78e64ba9d835633\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_9c78e64ba9d835633\" {\n  resource_id = \"vol-9c78e64ba9d835633\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on vol-47b2d164434140ee0\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_47b2d164434140ee0\" {\n  resource_id = \"vol-47b2d164434140ee0\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_47b2d164434140ee0\" {\n  resource_id = \"vol-47b2d164434140ee0\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_47b2d164434140ee0\" {\n  resource_id = \"vol-47b2d164434140ee0\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EBS resource is missing required FinOps tags"
     },
     {
@@ -1864,12 +1864,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources vol-329c66617f5a901de --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1"
+        "aws ec2 create-tags --resources vol-a8ac0b977e1d5e7d4 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0.64,
       "evidence": "Missing tags: Owner, Environment, CostCenter. 8 GiB volume.",
-      "id": "missing_required_tags:eu-west-1:vol-329c66617f5a901de",
+      "id": "missing_required_tags:eu-west-1:vol-a8ac0b977e1d5e7d4",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -1877,11 +1877,11 @@
       ],
       "region": "eu-west-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "vol-329c66617f5a901de",
+      "resource": "vol-a8ac0b977e1d5e7d4",
       "resource_type": "ebs",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on vol-329c66617f5a901de\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_329c66617f5a901de\" {\n  resource_id = \"vol-329c66617f5a901de\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_329c66617f5a901de\" {\n  resource_id = \"vol-329c66617f5a901de\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_329c66617f5a901de\" {\n  resource_id = \"vol-329c66617f5a901de\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on vol-a8ac0b977e1d5e7d4\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_a8ac0b977e1d5e7d4\" {\n  resource_id = \"vol-a8ac0b977e1d5e7d4\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_a8ac0b977e1d5e7d4\" {\n  resource_id = \"vol-a8ac0b977e1d5e7d4\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_a8ac0b977e1d5e7d4\" {\n  resource_id = \"vol-a8ac0b977e1d5e7d4\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EBS resource is missing required FinOps tags"
     },
     {
@@ -1889,12 +1889,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources vol-f191763f672761d9f --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1"
+        "aws ec2 create-tags --resources vol-e6037608f77c90ce1 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0.64,
       "evidence": "Missing tags: Owner, Environment, CostCenter. 8 GiB volume.",
-      "id": "missing_required_tags:eu-west-1:vol-f191763f672761d9f",
+      "id": "missing_required_tags:eu-west-1:vol-e6037608f77c90ce1",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -1902,11 +1902,11 @@
       ],
       "region": "eu-west-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "vol-f191763f672761d9f",
+      "resource": "vol-e6037608f77c90ce1",
       "resource_type": "ebs",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on vol-f191763f672761d9f\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_f191763f672761d9f\" {\n  resource_id = \"vol-f191763f672761d9f\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_f191763f672761d9f\" {\n  resource_id = \"vol-f191763f672761d9f\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_f191763f672761d9f\" {\n  resource_id = \"vol-f191763f672761d9f\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on vol-e6037608f77c90ce1\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_e6037608f77c90ce1\" {\n  resource_id = \"vol-e6037608f77c90ce1\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_e6037608f77c90ce1\" {\n  resource_id = \"vol-e6037608f77c90ce1\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_e6037608f77c90ce1\" {\n  resource_id = \"vol-e6037608f77c90ce1\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EBS resource is missing required FinOps tags"
     },
     {
@@ -1914,12 +1914,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources vol-29ed9aadf99a3dca9 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1"
+        "aws ec2 create-tags --resources vol-1f25ebfa3dd964e49 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0.64,
       "evidence": "Missing tags: Owner, Environment, CostCenter. 8 GiB volume.",
-      "id": "missing_required_tags:eu-west-1:vol-29ed9aadf99a3dca9",
+      "id": "missing_required_tags:eu-west-1:vol-1f25ebfa3dd964e49",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -1927,11 +1927,11 @@
       ],
       "region": "eu-west-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "vol-29ed9aadf99a3dca9",
+      "resource": "vol-1f25ebfa3dd964e49",
       "resource_type": "ebs",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on vol-29ed9aadf99a3dca9\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_29ed9aadf99a3dca9\" {\n  resource_id = \"vol-29ed9aadf99a3dca9\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_29ed9aadf99a3dca9\" {\n  resource_id = \"vol-29ed9aadf99a3dca9\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_29ed9aadf99a3dca9\" {\n  resource_id = \"vol-29ed9aadf99a3dca9\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on vol-1f25ebfa3dd964e49\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_1f25ebfa3dd964e49\" {\n  resource_id = \"vol-1f25ebfa3dd964e49\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_1f25ebfa3dd964e49\" {\n  resource_id = \"vol-1f25ebfa3dd964e49\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_1f25ebfa3dd964e49\" {\n  resource_id = \"vol-1f25ebfa3dd964e49\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EBS resource is missing required FinOps tags"
     },
     {
@@ -1939,12 +1939,12 @@
       "check": "missing_required_tags",
       "cis_controls": [],
       "cli_commands": [
-        "aws ec2 create-tags --resources vol-5b554c69a98d791a9 --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1"
+        "aws ec2 create-tags --resources vol-d9b8925cd245a525a --tags Key=Owner,Value=REPLACE_OWNER Key=Environment,Value=REPLACE_ENVIRONMENT Key=CostCenter,Value=REPLACE_COSTCENTER --region eu-west-1"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 1.6,
       "evidence": "Missing tags: Owner, Environment, CostCenter. 20 GiB volume.",
-      "id": "missing_required_tags:eu-west-1:vol-5b554c69a98d791a9",
+      "id": "missing_required_tags:eu-west-1:vol-d9b8925cd245a525a",
       "missing_tags": [
         "Owner",
         "Environment",
@@ -1952,11 +1952,11 @@
       ],
       "region": "eu-west-1",
       "remediation": "Add Owner, Environment, and CostCenter values using your organization\u2019s approved taxonomy.",
-      "resource": "vol-5b554c69a98d791a9",
+      "resource": "vol-d9b8925cd245a525a",
       "resource_type": "ebs",
       "severity": "LOW",
       "supporting_files": [],
-      "terraform_patch": "# Finding: missing_required_tags on vol-5b554c69a98d791a9\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_5b554c69a98d791a9\" {\n  resource_id = \"vol-5b554c69a98d791a9\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_5b554c69a98d791a9\" {\n  resource_id = \"vol-5b554c69a98d791a9\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_5b554c69a98d791a9\" {\n  resource_id = \"vol-5b554c69a98d791a9\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
+      "terraform_patch": "# Finding: missing_required_tags on vol-d9b8925cd245a525a\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_ec2_tag\" \"cloudsentinel_owner_vol_d9b8925cd245a525a\" {\n  resource_id = \"vol-d9b8925cd245a525a\"\n  key         = \"Owner\"\n  value       = \"<OWNER>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_environment_vol_d9b8925cd245a525a\" {\n  resource_id = \"vol-d9b8925cd245a525a\"\n  key         = \"Environment\"\n  value       = \"<ENVIRONMENT>\"\n}\nresource \"aws_ec2_tag\" \"cloudsentinel_costcenter_vol_d9b8925cd245a525a\" {\n  resource_id = \"vol-d9b8925cd245a525a\"\n  key         = \"CostCenter\"\n  value       = \"<COSTCENTER>\"\n}",
       "title": "EBS resource is missing required FinOps tags"
     },
     {
@@ -2197,20 +2197,20 @@
         "CIS AWS Foundations Benchmark v3.0.0 1.14"
       ],
       "cli_commands": [
-        "aws iam update-access-key --user-name demo-stale-key-user --access-key-id AKIARZPUZDIKEBE5VSBT --status Inactive"
+        "aws iam update-access-key --user-name demo-stale-key-user --access-key-id AKIARZPUZDIKBZFDDXYO --status Inactive"
       ],
       "estimated_monthly_savings": 0.0,
       "estimated_monthly_spend": 0,
       "evidence": "Key for demo-stale-key-user is 129 days old and remains active.",
-      "id": "iam_stale_access_key:global:AKIARZPUZDIKEBE5VSBT",
+      "id": "iam_stale_access_key:global:AKIARZPUZDIKBZFDDXYO",
       "missing_tags": [],
       "region": "global",
       "remediation": "Rotate with a new key, update consumers, validate, then deactivate and delete this key.",
-      "resource": "AKIARZPUZDIKEBE5VSBT",
+      "resource": "AKIARZPUZDIKBZFDDXYO",
       "resource_type": null,
       "severity": "HIGH",
       "supporting_files": [],
-      "terraform_patch": "# Finding: iam_stale_access_key on AKIARZPUZDIKEBE5VSBT\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_iam_access_key\" \"cloudsentinel_rotated_key\" {\n  user    = \"<IAM_USER_NAME>\"\n  status  = \"Inactive\"\n  # Rotate with overlap: create/test a replacement key before deactivating the old key.\n}",
+      "terraform_patch": "# Finding: iam_stale_access_key on AKIARZPUZDIKBZFDDXYO\n# Adapt/import this block into the resource's existing Terraform state.\nresource \"aws_iam_access_key\" \"cloudsentinel_rotated_key\" {\n  user    = \"<IAM_USER_NAME>\"\n  status  = \"Inactive\"\n  # Rotate with overlap: create/test a replacement key before deactivating the old key.\n}",
       "title": "Active IAM access key is older than 90 days"
     },
     {
@@ -2246,69 +2246,69 @@
     "ap-south-1",
     "eu-west-1"
   ],
-  "scanned_at": "2026-12-16T05:53:18.357882+00:00",
+  "scanned_at": "2026-12-18T07:10:05.718871+00:00",
   "schema_version": "2.0",
   "spend_assets": [
     {
       "estimated_monthly_spend": 7.59,
       "region": "us-east-1",
-      "resource": "i-70280dd03b708b426",
+      "resource": "i-0b130425b0d396b19",
       "resource_type": "EC2",
       "tagged": true
     },
     {
       "estimated_monthly_spend": 60.74,
       "region": "us-east-1",
-      "resource": "i-eb815a8d5d7aa9666",
+      "resource": "i-dedb9b5afdbfb9b6e",
       "resource_type": "EC2",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 0.0,
       "region": "us-east-1",
-      "resource": "i-d983afea4a81d47a7",
+      "resource": "i-b1663489b6dfdfd19",
       "resource_type": "EC2",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 8.0,
       "region": "us-east-1",
-      "resource": "vol-2d2ccdc5266451e70",
+      "resource": "vol-26e807368c11c63bf",
       "resource_type": "EBS",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 0.64,
       "region": "us-east-1",
-      "resource": "vol-e77aadf0962edd481",
+      "resource": "vol-46e576989d8b2ebd1",
       "resource_type": "EBS",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 0.64,
       "region": "us-east-1",
-      "resource": "vol-2bd9878a305e9c749",
+      "resource": "vol-a54d83c592dc836ac",
       "resource_type": "EBS",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 0.64,
       "region": "us-east-1",
-      "resource": "vol-4488f6506e5cc151c",
+      "resource": "vol-4d317fb2979b8cbbc",
       "resource_type": "EBS",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 0.64,
       "region": "us-east-1",
-      "resource": "vol-f41f3908a39ea5d98",
+      "resource": "vol-819a12d658f091d73",
       "resource_type": "EBS",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 1.6,
       "region": "us-east-1",
-      "resource": "vol-36c44e01c9521917d",
+      "resource": "vol-4b804f2f2942c56d4",
       "resource_type": "EBS",
       "tagged": false
     },
@@ -2329,98 +2329,98 @@
     {
       "estimated_monthly_spend": 3.65,
       "region": "us-east-1",
-      "resource": "eipalloc-1f32dc54426fe28b1",
+      "resource": "eipalloc-8cc92331bd4e5950c",
       "resource_type": "EIP",
       "tagged": true
     },
     {
       "estimated_monthly_spend": 3.65,
       "region": "us-east-1",
-      "resource": "eipalloc-253c7762edac7c953",
+      "resource": "eipalloc-af72dbb6d99fabe40",
       "resource_type": "EIP",
       "tagged": true
     },
     {
       "estimated_monthly_spend": 32.4,
       "region": "us-east-1",
-      "resource": "nat-95078950b2cf2d68c",
+      "resource": "nat-d3518ba3f6da5c946",
       "resource_type": "NAT",
       "tagged": true
     },
     {
       "estimated_monthly_spend": 16.2,
       "region": "us-east-1",
-      "resource": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/cs-demo-useast1/61e02dd134df6f82",
+      "resource": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/cs-demo-useast1/9f297f4fc26277ab",
       "resource_type": "ALB",
       "tagged": true
     },
     {
       "estimated_monthly_spend": 1.0,
       "region": "us-east-1",
-      "resource": "snap-3559ae048f70a6a62",
+      "resource": "snap-7841bc67844914fc2",
       "resource_type": "Snapshot",
       "tagged": true
     },
     {
       "estimated_monthly_spend": 8.2,
       "region": "ap-south-1",
-      "resource": "i-1528785351276d74d",
+      "resource": "i-cc94a0e1bca36290c",
       "resource_type": "EC2",
       "tagged": true
     },
     {
       "estimated_monthly_spend": 65.6,
       "region": "ap-south-1",
-      "resource": "i-f1b34886a264e5522",
+      "resource": "i-a76d5d3366db9431e",
       "resource_type": "EC2",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 0.0,
       "region": "ap-south-1",
-      "resource": "i-e2291f28b4cda625c",
+      "resource": "i-b198cba8ecca2709c",
       "resource_type": "EC2",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 8.0,
       "region": "ap-south-1",
-      "resource": "vol-e391a36434490132a",
+      "resource": "vol-9b2285308ab3ede55",
       "resource_type": "EBS",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 0.64,
       "region": "ap-south-1",
-      "resource": "vol-cd0a5a0416806ea8c",
+      "resource": "vol-ede7f630794f01b94",
       "resource_type": "EBS",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 0.64,
       "region": "ap-south-1",
-      "resource": "vol-2655bd4fa9e8e7db7",
+      "resource": "vol-26ac4448033e00721",
       "resource_type": "EBS",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 0.64,
       "region": "ap-south-1",
-      "resource": "vol-aa0af03b2fe170e6b",
+      "resource": "vol-19cfbe610ce6bd423",
       "resource_type": "EBS",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 0.64,
       "region": "ap-south-1",
-      "resource": "vol-ba9940842615a8cef",
+      "resource": "vol-137b41410f12d1de2",
       "resource_type": "EBS",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 1.6,
       "region": "ap-south-1",
-      "resource": "vol-3b7160c37827d6ec0",
+      "resource": "vol-bab92394e0dbb8ed9",
       "resource_type": "EBS",
       "tagged": false
     },
@@ -2441,98 +2441,98 @@
     {
       "estimated_monthly_spend": 3.65,
       "region": "ap-south-1",
-      "resource": "eipalloc-42624accc746b7cea",
+      "resource": "eipalloc-8f5fddbf249f49716",
       "resource_type": "EIP",
       "tagged": true
     },
     {
       "estimated_monthly_spend": 3.65,
       "region": "ap-south-1",
-      "resource": "eipalloc-8b78d969c001103d9",
+      "resource": "eipalloc-8ec2be946e681e6d3",
       "resource_type": "EIP",
       "tagged": true
     },
     {
       "estimated_monthly_spend": 32.4,
       "region": "ap-south-1",
-      "resource": "nat-ae296cccad9d48057",
+      "resource": "nat-e0a230fcb719cd3f2",
       "resource_type": "NAT",
       "tagged": true
     },
     {
       "estimated_monthly_spend": 16.2,
       "region": "ap-south-1",
-      "resource": "arn:aws:elasticloadbalancing:ap-south-1:123456789012:loadbalancer/app/cs-demo-apsouth1/54762d5990b172ac",
+      "resource": "arn:aws:elasticloadbalancing:ap-south-1:123456789012:loadbalancer/app/cs-demo-apsouth1/438a74fb9c333c09",
       "resource_type": "ALB",
       "tagged": true
     },
     {
       "estimated_monthly_spend": 1.0,
       "region": "ap-south-1",
-      "resource": "snap-4a09179d8e83aca21",
+      "resource": "snap-0573902abd4b86f11",
       "resource_type": "Snapshot",
       "tagged": true
     },
     {
       "estimated_monthly_spend": 8.35,
       "region": "eu-west-1",
-      "resource": "i-1e3075c0ef49e2ac8",
+      "resource": "i-728a9dc229b0f89f4",
       "resource_type": "EC2",
       "tagged": true
     },
     {
       "estimated_monthly_spend": 66.81,
       "region": "eu-west-1",
-      "resource": "i-09092be5fb0f38d14",
+      "resource": "i-0ef7948212c588fbf",
       "resource_type": "EC2",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 0.0,
       "region": "eu-west-1",
-      "resource": "i-ff1b2147142408e95",
+      "resource": "i-64cc3c0a5e915eaf5",
       "resource_type": "EC2",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 8.0,
       "region": "eu-west-1",
-      "resource": "vol-e18cf0fbc357f67e3",
+      "resource": "vol-e40dc9a7f0dd18228",
       "resource_type": "EBS",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 0.64,
       "region": "eu-west-1",
-      "resource": "vol-9c78e64ba9d835633",
+      "resource": "vol-47b2d164434140ee0",
       "resource_type": "EBS",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 0.64,
       "region": "eu-west-1",
-      "resource": "vol-329c66617f5a901de",
+      "resource": "vol-a8ac0b977e1d5e7d4",
       "resource_type": "EBS",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 0.64,
       "region": "eu-west-1",
-      "resource": "vol-f191763f672761d9f",
+      "resource": "vol-e6037608f77c90ce1",
       "resource_type": "EBS",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 0.64,
       "region": "eu-west-1",
-      "resource": "vol-29ed9aadf99a3dca9",
+      "resource": "vol-1f25ebfa3dd964e49",
       "resource_type": "EBS",
       "tagged": false
     },
     {
       "estimated_monthly_spend": 1.6,
       "region": "eu-west-1",
-      "resource": "vol-5b554c69a98d791a9",
+      "resource": "vol-d9b8925cd245a525a",
       "resource_type": "EBS",
       "tagged": false
     },
@@ -2553,35 +2553,35 @@
     {
       "estimated_monthly_spend": 3.65,
       "region": "eu-west-1",
-      "resource": "eipalloc-e5bc381fc6db5da2e",
+      "resource": "eipalloc-661c423e82c5017e7",
       "resource_type": "EIP",
       "tagged": true
     },
     {
       "estimated_monthly_spend": 3.65,
       "region": "eu-west-1",
-      "resource": "eipalloc-dfc4177d0f28e9143",
+      "resource": "eipalloc-23223648edb854637",
       "resource_type": "EIP",
       "tagged": true
     },
     {
       "estimated_monthly_spend": 32.4,
       "region": "eu-west-1",
-      "resource": "nat-ddcc93c1fe4f41043",
+      "resource": "nat-0b6ba8cb84e8ae3a7",
       "resource_type": "NAT",
       "tagged": true
     },
     {
       "estimated_monthly_spend": 16.2,
       "region": "eu-west-1",
-      "resource": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/cs-demo-euwest1/9794461f9070b9ef",
+      "resource": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/cs-demo-euwest1/cf6e7837ceb511e9",
       "resource_type": "ALB",
       "tagged": true
     },
     {
       "estimated_monthly_spend": 1.0,
       "region": "eu-west-1",
-      "resource": "snap-e7685d1d6aa7e9060",
+      "resource": "snap-ede5cff156dc237a7",
       "resource_type": "Snapshot",
       "tagged": true
     }
