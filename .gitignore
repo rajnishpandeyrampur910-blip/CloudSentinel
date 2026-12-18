@@ -24,3 +24,15 @@ samconfig.toml
 Thumbs.db
 .vscode/
 .idea/
+# Node
+node_modules/
+dist/
+build/
+npm-debug.log*
+yarn-error.log*
+.next/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
